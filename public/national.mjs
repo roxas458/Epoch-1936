@@ -24,6 +24,6 @@ export function nationalAlerts(s,id){const n=s.nations[id];if(!n)return [];const
  if(n.economy.shortage>=25)add('shortage','Дефицит гражданских товаров',n.economy.shortage.toFixed(1)+'%','trade',true);
  if(n.economy.debt>n.economy.scale*100)add('debt','Бюджетный кризис','Проверьте государственные финансы.','economy',true);
  if(n.politics&&n.politics.next-s.day<=30)add('election','Приближаются выборы','Через '+Math.max(0,n.politics.next-s.day)+' дн.','elections');
- if(n.national?.active)add('plan','Национальная программа','Осталось '+Math.max(0,n.national.active.end-s.day)+' дн.','overview');
+ if(n.industry?.construction)add('construction','Промышленное строительство','Осталось '+Math.max(0,n.industry.construction.end-s.day)+' дн.','industry');if(n.industry?.research)add('technology','Технологическое исследование','Осталось '+Math.max(0,n.industry.research.end-s.day)+' дн.','industry');if(n.national?.active)add('plan','Национальная программа','Осталось '+Math.max(0,n.national.active.end-s.day)+' дн.','overview');
  if(!n.national?.active&&!n.national?.completed)add('plan-start','Национальная программа доступна',nationalPlan(id,n).name,'overview');
  return out}

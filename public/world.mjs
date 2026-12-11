@@ -2,7 +2,7 @@
 const rows=`USA|США|Вашингтон|pres|Франклин Рузвельт
 GBR|Великобритания|Лондон|parl|Стэнли Болдуин
 FRA|Франция|Париж|parl|Пьер Лаваль
-DEU|Германия|Берлин|auth|Адольф Гитлер
+DEU|Нацистская Германия|Берлин|nazi|Адольф Гитлер
 SUN|СССР|Москва|auth|Иосиф Сталин
 ITA|Италия|Рим|auth|Бенито Муссолини
 JPN|Япония|Токио|auth|Окада Кэйсукэ
@@ -81,7 +81,7 @@ PHL|Содружество Филиппин|Манила|pres|
 IND|Британская Индия|Нью-Дели|dep|
 DAN|Вольный город Данциг|Данциг|auth|`;
 export const countries=Object.fromEntries(rows.split('\n').map(line=>{const [id,name,capital,system,leader]=line.split('|');return [id,{id,name,capital,system,leader}]}));
-export const systems={pres:'Президентская республика (модель)',parl:'Парламентская система (модель)',auth:'Авторитарная система (модель)',other:'Особая система (не моделируется)',dep:'Зависимая территория'};
+export const systems={nazi:'Нацистская однопартийная диктатура',pres:'Президентская республика (модель)',parl:'Парламентская система (модель)',auth:'Авторитарная система (модель)',other:'Особая система (не моделируется)',dep:'Зависимая территория'};
 export const parties=['Социал-демократы','Либералы','Консерваторы','Прочие'];
 export const laws={education:{name:'Расширение образования',cost:18,stability:4,votes:[1,1,0,1]},health:{name:'Доступное здравоохранение',cost:24,stability:5,votes:[1,1,0,0]},infrastructure:{name:'Общественная инфраструктура',cost:20,stability:3,votes:[1,1,1,0]}};
 export const initial=()=>({day:0,nations:Object.fromEntries(Object.keys(countries).map(id=>[id,{budget:100,stability:60,tax:20,seats:[30,26,32,12],laws:[],elections:0,relations:{},lastElection:0}])),log:['1 января 1936 г. — начало сценария.']});

@@ -23,6 +23,214 @@ profiles.IRL={form:'Ирландское Свободное государств
 profiles.BEL.head='Леопольд III';profiles.BEL.premier='Поль ван Зеланд';
 profiles.CZE={form:'Парламентская республика',constitution:'Конституционная хартия 1920 года',head:'Эдвард Бенеш',premier:'Милан Годжа',cabinet:[],mode:'parliamentary',parties:[],coalition:[],lower:null,upper:null,seatNote:''};
 for(const [id,d] of Object.entries(partyData)){const p=profiles[id];p.parties=[...d.parties];p.coalition=[...d.coalition];p.lower=seats(d.name,[...d.seats],true);if(p.upper)p.upper={...p.upper,groups:p.parties.map((_,i)=>p.upper.groups[i]||0),verified:false};p.source=d.source;p.seatNote='Нижняя палата: результаты последних выборов '+d.date+'. '+d.note+' Верхняя палата, если есть, — условная модель.';p.partyVersion=d.colors?3:2}
+// Civilian cabinet snapshot, 1 January 1936. Sources refer to the dated historical cabinets.
+const cabinetRecords={
+  "SUN": {
+    "cabinet": [
+      [
+        "Руководитель ВКП(б), фактический руководитель государства",
+        "Иосиф Сталин"
+      ],
+      [
+        "Председатель СНК",
+        "Вячеслав Молотов"
+      ],
+      [
+        "Заместитель председателя СНК",
+        "Николай Антипов"
+      ],
+      [
+        "Заместитель председателя СНК",
+        "Валерий Межлаук"
+      ],
+      [
+        "Заместитель председателя СНК",
+        "Ян Рудзутак"
+      ],
+      [
+        "Заместитель председателя СНК",
+        "Влас Чубарь"
+      ],
+      [
+        "Нарком иностранных дел",
+        "Максим Литвинов"
+      ],
+      [
+        "Нарком финансов",
+        "Григорий Гринько"
+      ],
+      [
+        "Нарком земледелия",
+        "Михаил Чернов"
+      ],
+      [
+        "Нарком пищевой промышленности",
+        "Анастас Микоян"
+      ],
+      [
+        "Нарком внешней торговли",
+        "Аркадий Розенгольц"
+      ],
+      [
+        "Нарком внутренней торговли",
+        "Израиль Вейцер"
+      ],
+      [
+        "Нарком путей сообщения",
+        "Лазарь Каганович"
+      ],
+      [
+        "Нарком связи",
+        "Алексей Рыков"
+      ],
+      [
+        "Нарком лёгкой промышленности",
+        "Исидор Любимов"
+      ],
+      [
+        "Нарком тяжёлой промышленности",
+        "Серго Орджоникидзе"
+      ]
+    ],
+    "source": "https://en.wikipedia.org/wiki/Molotov%27s_Third_Government"
+  },
+  "FRA": {
+    "cabinet": [
+      [
+        "Председатель Совета министров, иностранные дела",
+        "Пьер Лаваль"
+      ],
+      [
+        "Внутренние дела",
+        "Жозеф Паганон"
+      ],
+      [
+        "Финансы",
+        "Марсель Ренье"
+      ],
+      [
+        "Труд",
+        "Людовик-Оскар Фроссар"
+      ],
+      [
+        "Юстиция",
+        "Леон Берар"
+      ],
+      [
+        "Национальное образование",
+        "Марио Рустан"
+      ],
+      [
+        "Сельское хозяйство",
+        "Пьер Катала"
+      ],
+      [
+        "Общественные работы",
+        "Лоран Эйнак"
+      ],
+      [
+        "Здравоохранение",
+        "Эрнест Лафон"
+      ],
+      [
+        "Почта, телеграф и телефон",
+        "Жорж Мандель"
+      ],
+      [
+        "Торговля и промышленность",
+        "Жорж Бонне"
+      ],
+      [
+        "Торговый флот",
+        "Вильям Бертран"
+      ]
+    ],
+    "source": "https://fr.wikipedia.org/wiki/Gouvernement_Laval_IV"
+  },
+  "JPN": {
+    "cabinet": [
+      [
+        "Министр иностранных дел",
+        "Хирота Коки"
+      ],
+      [
+        "Министр внутренних дел",
+        "Гото Фумио"
+      ],
+      [
+        "Министр финансов",
+        "Такахаси Корэкиё"
+      ],
+      [
+        "Министр юстиции",
+        "Охара Наоси"
+      ],
+      [
+        "Министр образования",
+        "Мацуда Гэндзи"
+      ],
+      [
+        "Министр сельского хозяйства, лесного хозяйства и рыболовства",
+        "Ямадзаки Тацунсукэ"
+      ],
+      [
+        "Министр торговли и промышленности",
+        "Матида Тюдзи"
+      ],
+      [
+        "Министр связи",
+        "Мотидзуки Кэйсукэ"
+      ],
+      [
+        "Министр железных дорог",
+        "Утида Нобуя"
+      ],
+      [
+        "Министр колоний",
+        "Кодама Хидэо"
+      ]
+    ],
+    "source": "https://en.wikipedia.org/wiki/Okada_cabinet"
+  },
+  "CHE": {
+    "cabinet": [
+      [
+        "Член Федерального совета",
+        "Джузеппе Мотта"
+      ],
+      [
+        "Член Федерального совета",
+        "Марсель Пиле-Гола"
+      ],
+      [
+        "Член Федерального совета",
+        "Рудольф Мингер"
+      ],
+      [
+        "Член Федерального совета, президент",
+        "Альберт Мейер"
+      ],
+      [
+        "Член Федерального совета",
+        "Йоханнес Бауман"
+      ],
+      [
+        "Член Федерального совета",
+        "Филипп Эттер"
+      ],
+      [
+        "Член Федерального совета",
+        "Герман Обрехт"
+      ]
+    ],
+    "source": "https://en.wikipedia.org/wiki/List_of_members_of_the_Swiss_Federal_Council"
+  }
+};
+Object.assign(profiles.SUN,{head:'ЦИК СССР (коллективный глава государства; Михаил Калинин — один из председателей)',parties:['ВКП(б)']});
+Object.assign(profiles.SWE,{head:'Густав V',premier:'Пер Альбин Ханссон'});
+profiles.JPN={form:'Императорская конституционная монархия',constitution:'Конституция Японской империи 1889 года',head:'Император Хирохито',premier:'Окада Кэйсукэ',mode:'restricted',parties:[],coalition:[],lower:null,upper:null,seatNote:'Исторический состав нижней палаты доступен в архиве. Особенности Имперского парламента не моделируются.',source:'https://en.wikipedia.org/wiki/1932_Japanese_general_election'};
+profiles.CHE={...governmentProfile({id:'CHE',system:'parl'}),form:'Федеративная республика с коллегиальным Федеральным советом',constitution:'Федеральная конституция 1874 года',head:'Федеральный совет (президент на 1936 год — Альберт Мейер)',premier:'Федеральный совет',seatNote:'Исторический состав палат доступен в архиве. Свободный парламентский режим игры остаётся условным и не воспроизводит коллегиальную систему Швейцарии.'};
+for(const [id,r] of Object.entries(cabinetRecords)){profiles[id].cabinet=r.cabinet;profiles[id].cabinetSource=r.source}
 export const detailedCountries=Object.keys(profiles);
 export function governmentProfile(country){if(Object.hasOwn(profiles,country.id))return profiles[country.id];const democratic=['pres','parl'].includes(country.system);return {form:'Предварительная классификация '+country.system,constitution:null,head:country.leader||null,premier:null,cabinet:[],mode:democratic?(country.system==='pres'?'presidential':'parliamentary'):'restricted',parties:democratic?['Модельная группа A','Модельная группа B','Модельная группа C','Модельная группа D']:[],coalition:democratic?[0,1]:[],lower:democratic?seats('Законодательное собрание (условные голоса)',[30,26,32,12]):null,upper:null,seatNote:'Исторические партии не проверены. Здесь условные группы, а не реальные партии.',source:null}}
 export function governmentState(n,p){return n.government||{coalition:[...p.coalition],cabinet:{},crises:0,caretaker:false,confidence:0,bills:{},reformed:false}}

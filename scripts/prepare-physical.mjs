@@ -1,0 +1,4 @@
+import {writeFile} from 'node:fs/promises';import {normalizePhysical} from '../public/physical-map.mjs';
+const root='https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/';
+const files={rivers:'ne_110m_rivers_lake_centerlines.geojson',lakes:'ne_110m_lakes.geojson',peaks:'ne_110m_geography_regions_elevation_points.geojson'};
+await Promise.all(Object.entries(files).map(async([kind,file])=>{let data;try{const r=await fetch(root+file,{signal:AbortSignal.timeout(25000)});if(!r.ok)throw Error('HTTP '+r.status);data=normalizePhysical(await r.json(),kind);console.log('PHYSICAL_LAYER_VALIDATED',kind,data.features.length)}catch(e){console.warn('Physical layer unavailable',kind,e.message);data={type:'FeatureCollection',features:[],metadata:{kind,unavailable:true}}}await writeFile(new URL('../public/physical-'+kind+'.geojson',import.meta.url),JSON.stringify(data))}));

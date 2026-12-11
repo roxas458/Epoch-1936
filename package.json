@@ -1,1 +1,1 @@
-{"name":"epoch-1936","version":"0.4.0","private":true,"type":"module","scripts":{"start":"node server.mjs","test":"node --test"},"engines":{"node":">=18"}}
+{"name":"epoch-1936","version":"0.4.1","private":true,"type":"module","scripts":{"start":"node server.mjs","test":"node --check public/map-ui.mjs && node --check public/government-ui.mjs && node --check public/regions-ui.mjs && node --test"},"engines":{"node":">=18"}}

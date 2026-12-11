@@ -32,7 +32,7 @@ export function advanceEconomy(state,days){migrateEconomy(state);
  if(e.population!==null)e.population=Math.min(2e9,e.population*(1+clamp(.00002+(e.welfare-50)*.0000002-shortage*.000005,-.00002,.00005)));
  if((state.day+d+1)%30===0){e.history.push({day:state.day+d+1,output:e.output,budget:n.budget,unemployment:e.unemployment,welfare:e.welfare});if(e.history.length>36)e.history.shift()}
  }
- for(const [k,g] of Object.entries(goods)){const p=state.market[k];state.market[k]=round(clamp(p*(1+clamp(pressure[k]/Math.max(100,volume[k])*.012,-.02,.02))+(g.base-p)*.002,g.base*.3,g.base*4))}
+ for(const [k,g] of Object.entries(goods)){const p=state.market[k];state.market[k]=Math.round(1e6*clamp(p*(1+clamp(pressure[k]/Math.max(100,volume[k])*.012,-.02,.02))+(g.base-p)*.002,g.base*.3,g.base*4))/1e6}
  }return state
 }
 export function economicAction(state,id,a,note){const n=state.nations[id],e=economyOf(n,id);

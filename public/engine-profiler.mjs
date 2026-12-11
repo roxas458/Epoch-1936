@@ -1,0 +1,2 @@
+// Diagnostic data is runtime-only; no clocks or samples enter deterministic saves.
+export function createProfiler(){const rows=new Map();let enabled=false;return Object.freeze({get enabled(){return enabled},enable(v){enabled=!!v},reset(){rows.clear()},sample(id,ms){if(!enabled||typeof id!=='string'||!Number.isFinite(ms)||ms<0)return;const r=rows.get(id)||{id,count:0,total:0,max:0};r.count++;r.total+=ms;r.max=Math.max(r.max,ms);rows.set(id,r)},report(){return [...rows.values()].map(r=>({...r,average:r.total/r.count})).sort((a,b)=>b.total-a.total)}})}

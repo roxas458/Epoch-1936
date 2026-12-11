@@ -15,14 +15,15 @@ export function economyOf(n,id){return n.economy||newEconomy(id)}
 export function initMarket(){return Object.fromEntries(Object.entries(goods).map(([k,v])=>[k,v.base]))}
 export function initialBudget(id){return Math.max(30,Math.round(100*profile(id).scale))}
 export function migrateEconomy(state){state.market??=initMarket();state.economyVersion=1;for(const [id,n] of Object.entries(state.nations))n.economy??=newEconomy(id);return state}
+const goodKeys=Object.keys(goods),goodEntries=Object.entries(goods);
 function dailyProduction(e){const a=e.capacity;return {food:a.agriculture*.12,consumer:a.industry*.09+a.services*.025,materials:a.industry*.07}}
 function dailyNeeds(e){return {food:e.scale*3.5,consumer:e.scale*2.5,materials:e.scale*1.6}}
-export function advanceEconomy(state,days){migrateEconomy(state);migrateFinance(state);migrateIndustry(state);
+export function advanceEconomy(state,days,prepared=false){if(!prepared){migrateEconomy(state);migrateFinance(state);migrateIndustry(state)}
  for(let d=0;d<days;d++){
  const pressure={food:0,consumer:0,materials:0},volume={food:0,consumer:0,materials:0};
  for(const [id,n] of Object.entries(state.nations)){
- const e=n.economy,prod=dailyProduction(e),need=dailyNeeds(e),extra=industryProduction(n);for(const k of Object.keys(goods))prod[k]+=extra[k];let shortage=0,tradeBalance=0;
- for(const k of Object.keys(goods)){const price=state.market[k],desired=e.trade[k];let supply=e.stock[k]+prod[k];const sold=desired<0?Math.min(-desired,Math.max(0,supply-need[k])):0;const bought=desired>0?Math.min(desired,Math.max(0,n.budget+tradeBalance)/price):0;tradeBalance+=(sold-bought)*price;supply+=bought-sold;pressure[k]+=bought-sold;volume[k]+=bought+sold;shortage+=Math.max(0,need[k]-supply)/Math.max(need[k],.01);e.stock[k]=round(clamp(supply-need[k],0,1000*e.scale))}
+ const e=n.economy,prod=dailyProduction(e),need=dailyNeeds(e),extra=industryProduction(n);for(const k of goodKeys)prod[k]+=extra[k];let shortage=0,tradeBalance=0;
+ for(const k of goodKeys){const price=state.market[k],desired=e.trade[k];let supply=e.stock[k]+prod[k];const sold=desired<0?Math.min(-desired,Math.max(0,supply-need[k])):0;const bought=desired>0?Math.min(desired,Math.max(0,n.budget+tradeBalance)/price):0;tradeBalance+=(sold-bought)*price;supply+=bought-sold;pressure[k]+=bought-sold;volume[k]+=bought+sold;shortage+=Math.max(0,need[k]-supply)/Math.max(need[k],.01);e.stock[k]=round(clamp(supply-need[k],0,1000*e.scale))}
  const a=e.allocations,capacity=Object.values(e.capacity).reduce((x,y)=>x+y,0);
  e.output=round(capacity*(1-e.unemployment/100)*(1-.12*shortage));
  const fiscal=fiscalBreakdown(n);n.finance.revenues=fiscal.revenues;n.finance.expenses=fiscal.expenses;e.revenue=fiscal.revenue;e.expenses=fiscal.expense;
@@ -33,7 +34,7 @@ export function advanceEconomy(state,days){migrateEconomy(state);migrateFinance(
  if(e.population!==null)e.population=Math.min(2e9,e.population*(1+clamp(.00002+(e.welfare-50)*.0000002-shortage*.000005,-.00002,.00005)));
  updateFinanceDay(n,state.day+d+1);if((state.day+d+1)%30===0){e.history.push({day:state.day+d+1,output:e.output,budget:n.budget,unemployment:e.unemployment,welfare:e.welfare});if(e.history.length>36)e.history.shift()}
  }
- for(const [k,g] of Object.entries(goods)){const p=state.market[k];state.market[k]=Math.round(1e6*clamp(p*(1+clamp(pressure[k]/Math.max(100,volume[k])*.012,-.02,.02))+(g.base-p)*.002,g.base*.3,g.base*4))/1e6}
+ for(const [k,g] of goodEntries){const p=state.market[k];state.market[k]=Math.round(1e6*clamp(p*(1+clamp(pressure[k]/Math.max(100,volume[k])*.012,-.02,.02))+(g.base-p)*.002,g.base*.3,g.base*4))/1e6}
  }return state
 }
 export function economicAction(state,id,a,note){const n=state.nations[id],e=economyOf(n,id);

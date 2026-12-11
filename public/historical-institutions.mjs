@@ -1,6 +1,10 @@
 import {governmentProfile} from './government.mjs';
 import {partyData} from './party-data.mjs';
 export const historicalInstitutions=Object.freeze({
+"PRT": {"name":"Национальное собрание","date":"1934-12-16","groups":[["Национальный союз",100]],"source":"https://en.wikipedia.org/wiki/1934_Portuguese_legislative_election","note":"Однопартийные выборы; конкурентные партии не допускались.","related":[{"name":"Корпоративная палата (совещательная)","date":null,"groups":null,"source":"https://en.wikipedia.org/wiki/Corporative_Chamber","note":"Профессиональное и корпоративное представительство, а не вторая выборная партийная палата."}]},
+"ZAF": {"name":"Палата собрания","date":"1933-05-17","groups":[["Национальная партия",75],["Южно-Африканская партия",61],["Партия Роса",2],["Лейбористская партия",2],["Независимые",10]],"source":"https://en.wikipedia.org/wiki/1933_South_African_general_election","note":"Результаты выборов; не текущие фракции 1936 года. В декабре 1934 произошло объединение двух ведущих партий."},
+"AUT": {"name":"Федеральный сейм (Bundestag)","date":null,"groups":null,"source":"https://www.v4dplplus.eu/austria-360/history-404","note":"Корпоративная система по конституции 1934 года; точное число и состав членов не сверены."},
+"LTU": {"name":"Сейм (не заседал на дату старта)","date":null,"groups":null,"source":"https://www.lrs.lt/sip/portal.show?p_a=1000&p_k=2&p_kade_id=10&p_r=35553","note":"Четвёртый Сейм избран только в 1936 году; его состав нельзя переносить на 1 января."},
   "SUN": {
     "name": "ЦИК СССР (Совет Союза и Совет Национальностей)",
     "date": "1935-02-06",

@@ -201,54 +201,54 @@ export const historicalFlags=Object.freeze({
     "note": "Исторический флаг Южно-Африканского Союза; связан с эпохой расового неравенства"
   },
   "IND": {
-    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 200\"><rect x=\"0\" y=\"0\" width=\"300\" height=\"200\" fill=\"#17365c\"/><path d=\"M0 0L300 200M300 0L0 200\" stroke=\"white\" stroke-width=\"36\"/><path d=\"M0 0L300 200M300 0L0 200\" stroke=\"#c52d3a\" stroke-width=\"12\"/><rect x=\"130\" y=\"0\" width=\"40\" height=\"200\" fill=\"#fff\"/><rect x=\"0\" y=\"80\" width=\"300\" height=\"40\" fill=\"#fff\"/><rect x=\"140\" y=\"0\" width=\"20\" height=\"200\" fill=\"#c52d3a\"/><rect x=\"0\" y=\"90\" width=\"300\" height=\"20\" fill=\"#c52d3a\"/></svg>",
-    "source": "https://commons.wikimedia.org/wiki/Timeline_of_national_flags",
-    "note": "Флаг британской администрации; местный колониальный энсин не сверён"
+    "file": "British Raj Red Ensign.svg",
+    "note": "1858–1947; красный энсин Британской Индии, не флаг независимой Индии.",
+    "source": "https://commons.wikimedia.org/wiki/File:British_Raj_Red_Ensign.svg"
   },
   "LKA": {
-    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 200\"><rect x=\"0\" y=\"0\" width=\"300\" height=\"200\" fill=\"#17365c\"/><path d=\"M0 0L300 200M300 0L0 200\" stroke=\"white\" stroke-width=\"36\"/><path d=\"M0 0L300 200M300 0L0 200\" stroke=\"#c52d3a\" stroke-width=\"12\"/><rect x=\"130\" y=\"0\" width=\"40\" height=\"200\" fill=\"#fff\"/><rect x=\"0\" y=\"80\" width=\"300\" height=\"40\" fill=\"#fff\"/><rect x=\"140\" y=\"0\" width=\"20\" height=\"200\" fill=\"#c52d3a\"/><rect x=\"0\" y=\"90\" width=\"300\" height=\"20\" fill=\"#c52d3a\"/></svg>",
-    "source": "https://commons.wikimedia.org/wiki/Timeline_of_national_flags",
-    "note": "Флаг британской администрации; местный колониальный энсин не сверён"
+    "file": "Flag of Ceylon (1875–1948).svg",
+    "note": "Колониальный энсин Цейлона, 1875–1948.",
+    "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Ceylon_(1875%E2%80%931948).svg"
   },
   "HKG": {
-    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 200\"><rect x=\"0\" y=\"0\" width=\"300\" height=\"200\" fill=\"#17365c\"/><path d=\"M0 0L300 200M300 0L0 200\" stroke=\"white\" stroke-width=\"36\"/><path d=\"M0 0L300 200M300 0L0 200\" stroke=\"#c52d3a\" stroke-width=\"12\"/><rect x=\"130\" y=\"0\" width=\"40\" height=\"200\" fill=\"#fff\"/><rect x=\"0\" y=\"80\" width=\"300\" height=\"40\" fill=\"#fff\"/><rect x=\"140\" y=\"0\" width=\"20\" height=\"200\" fill=\"#c52d3a\"/><rect x=\"0\" y=\"90\" width=\"300\" height=\"20\" fill=\"#c52d3a\"/></svg>",
-    "source": "https://commons.wikimedia.org/wiki/Timeline_of_national_flags",
-    "note": "Флаг британской администрации; местный колониальный энсин не сверён"
+    "file": "Flag of Hong Kong (1876–1955).svg",
+    "note": "Колониальный энсин Гонконга, вариант 1876–1955 с перерывом в 1941–1945.",
+    "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Hong_Kong_(1876%E2%80%931955).svg"
   },
   "CYP": {
-    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 200\"><rect x=\"0\" y=\"0\" width=\"300\" height=\"200\" fill=\"#17365c\"/><path d=\"M0 0L300 200M300 0L0 200\" stroke=\"white\" stroke-width=\"36\"/><path d=\"M0 0L300 200M300 0L0 200\" stroke=\"#c52d3a\" stroke-width=\"12\"/><rect x=\"130\" y=\"0\" width=\"40\" height=\"200\" fill=\"#fff\"/><rect x=\"0\" y=\"80\" width=\"300\" height=\"40\" fill=\"#fff\"/><rect x=\"140\" y=\"0\" width=\"20\" height=\"200\" fill=\"#c52d3a\"/><rect x=\"0\" y=\"90\" width=\"300\" height=\"20\" fill=\"#c52d3a\"/></svg>",
-    "source": "https://commons.wikimedia.org/wiki/Timeline_of_national_flags",
-    "note": "Флаг британской администрации; местный колониальный энсин не сверён"
+    "file": "Flag of Cyprus (1922–1960).svg",
+    "note": "Колониальный энсин Кипра, 1922–1960.",
+    "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Cyprus_(1922%E2%80%931960).svg"
   },
   "MLT": {
-    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 200\"><rect x=\"0\" y=\"0\" width=\"300\" height=\"200\" fill=\"#17365c\"/><path d=\"M0 0L300 200M300 0L0 200\" stroke=\"white\" stroke-width=\"36\"/><path d=\"M0 0L300 200M300 0L0 200\" stroke=\"#c52d3a\" stroke-width=\"12\"/><rect x=\"130\" y=\"0\" width=\"40\" height=\"200\" fill=\"#fff\"/><rect x=\"0\" y=\"80\" width=\"300\" height=\"40\" fill=\"#fff\"/><rect x=\"140\" y=\"0\" width=\"20\" height=\"200\" fill=\"#c52d3a\"/><rect x=\"0\" y=\"90\" width=\"300\" height=\"20\" fill=\"#c52d3a\"/></svg>",
-    "source": "https://commons.wikimedia.org/wiki/Timeline_of_national_flags",
-    "note": "Флаг британской администрации; местный колониальный энсин не сверён"
+    "file": "Flag of Malta (1923–1943).svg",
+    "note": "Колониальный энсин Мальты, 1923–1943.",
+    "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Malta_(1923%E2%80%931943).svg"
   },
   "JAM": {
-    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 200\"><rect x=\"0\" y=\"0\" width=\"300\" height=\"200\" fill=\"#17365c\"/><path d=\"M0 0L300 200M300 0L0 200\" stroke=\"white\" stroke-width=\"36\"/><path d=\"M0 0L300 200M300 0L0 200\" stroke=\"#c52d3a\" stroke-width=\"12\"/><rect x=\"130\" y=\"0\" width=\"40\" height=\"200\" fill=\"#fff\"/><rect x=\"0\" y=\"80\" width=\"300\" height=\"40\" fill=\"#fff\"/><rect x=\"140\" y=\"0\" width=\"20\" height=\"200\" fill=\"#c52d3a\"/><rect x=\"0\" y=\"90\" width=\"300\" height=\"20\" fill=\"#c52d3a\"/></svg>",
-    "source": "https://commons.wikimedia.org/wiki/Timeline_of_national_flags",
-    "note": "Флаг британской администрации; местный колониальный энсин не сверён"
+    "file": "Flag of Jamaica (1906–1957).svg",
+    "note": "Колониальный энсин Ямайки, 1906–1957.",
+    "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Jamaica_(1906%E2%80%931957).svg"
   },
   "GHA": {
-    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 200\"><rect x=\"0\" y=\"0\" width=\"300\" height=\"200\" fill=\"#17365c\"/><path d=\"M0 0L300 200M300 0L0 200\" stroke=\"white\" stroke-width=\"36\"/><path d=\"M0 0L300 200M300 0L0 200\" stroke=\"#c52d3a\" stroke-width=\"12\"/><rect x=\"130\" y=\"0\" width=\"40\" height=\"200\" fill=\"#fff\"/><rect x=\"0\" y=\"80\" width=\"300\" height=\"40\" fill=\"#fff\"/><rect x=\"140\" y=\"0\" width=\"20\" height=\"200\" fill=\"#c52d3a\"/><rect x=\"0\" y=\"90\" width=\"300\" height=\"20\" fill=\"#c52d3a\"/></svg>",
-    "source": "https://commons.wikimedia.org/wiki/Timeline_of_national_flags",
-    "note": "Флаг британской администрации; местный колониальный энсин не сверён"
+    "file": "Flag of the Gold Coast (1877–1957).svg",
+    "note": "Колониальный энсин Золотого Берега, 1877–1957.",
+    "source": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Gold_Coast_(1877%E2%80%931957).svg"
   },
   "NGA": {
-    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 200\"><rect x=\"0\" y=\"0\" width=\"300\" height=\"200\" fill=\"#17365c\"/><path d=\"M0 0L300 200M300 0L0 200\" stroke=\"white\" stroke-width=\"36\"/><path d=\"M0 0L300 200M300 0L0 200\" stroke=\"#c52d3a\" stroke-width=\"12\"/><rect x=\"130\" y=\"0\" width=\"40\" height=\"200\" fill=\"#fff\"/><rect x=\"0\" y=\"80\" width=\"300\" height=\"40\" fill=\"#fff\"/><rect x=\"140\" y=\"0\" width=\"20\" height=\"200\" fill=\"#c52d3a\"/><rect x=\"0\" y=\"90\" width=\"300\" height=\"20\" fill=\"#c52d3a\"/></svg>",
-    "source": "https://commons.wikimedia.org/wiki/Timeline_of_national_flags",
-    "note": "Флаг британской администрации; местный колониальный энсин не сверён"
+    "file": "Flag of Nigeria (1914–1952).svg",
+    "note": "Колониальный энсин Нигерии, 1914–1952.",
+    "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Nigeria_(1914%E2%80%931952).svg"
   },
   "KEN": {
-    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 200\"><rect x=\"0\" y=\"0\" width=\"300\" height=\"200\" fill=\"#17365c\"/><path d=\"M0 0L300 200M300 0L0 200\" stroke=\"white\" stroke-width=\"36\"/><path d=\"M0 0L300 200M300 0L0 200\" stroke=\"#c52d3a\" stroke-width=\"12\"/><rect x=\"130\" y=\"0\" width=\"40\" height=\"200\" fill=\"#fff\"/><rect x=\"0\" y=\"80\" width=\"300\" height=\"40\" fill=\"#fff\"/><rect x=\"140\" y=\"0\" width=\"20\" height=\"200\" fill=\"#c52d3a\"/><rect x=\"0\" y=\"90\" width=\"300\" height=\"20\" fill=\"#c52d3a\"/></svg>",
-    "source": "https://commons.wikimedia.org/wiki/Timeline_of_national_flags",
-    "note": "Флаг британской администрации; местный колониальный энсин не сверён"
+    "file": "Flag of Kenya (1921–1963).svg",
+    "note": "Колониальный энсин Кении, 1921–1963.",
+    "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Kenya_(1921%E2%80%931963).svg"
   },
   "GMB": {
-    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 200\"><rect x=\"0\" y=\"0\" width=\"300\" height=\"200\" fill=\"#17365c\"/><path d=\"M0 0L300 200M300 0L0 200\" stroke=\"white\" stroke-width=\"36\"/><path d=\"M0 0L300 200M300 0L0 200\" stroke=\"#c52d3a\" stroke-width=\"12\"/><rect x=\"130\" y=\"0\" width=\"40\" height=\"200\" fill=\"#fff\"/><rect x=\"0\" y=\"80\" width=\"300\" height=\"40\" fill=\"#fff\"/><rect x=\"140\" y=\"0\" width=\"20\" height=\"200\" fill=\"#c52d3a\"/><rect x=\"0\" y=\"90\" width=\"300\" height=\"20\" fill=\"#c52d3a\"/></svg>",
-    "source": "https://commons.wikimedia.org/wiki/Timeline_of_national_flags",
-    "note": "Флаг британской администрации; местный колониальный энсин не сверён"
+    "file": "Flag of The Gambia (1889–1965).svg",
+    "note": "Колониальный энсин Гамбии, 1889–1965.",
+    "source": "https://commons.wikimedia.org/wiki/File:Flag_of_The_Gambia_(1889%E2%80%931965).svg"
   },
   "DEU": {
     "source": "https://commons.wikimedia.org/wiki/Timeline_of_national_flags",

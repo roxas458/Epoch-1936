@@ -17,3 +17,5 @@ html,body{width:100%;height:100%;overflow:hidden}body{height:100dvh;background:#
 .gov-office[hidden]{display:none}.gov-card>select,.gov-card>input{width:100%;min-width:0}
 
 .news-entry{display:flex;flex-direction:column;gap:4px;padding:10px 0;border-top:1px solid #435451}.news-entry b{color:#e4c58e}.news-entry p{margin:3px 0;line-height:1.5}.news-entry a{font-size:11px}.world-news{max-height:520px;overflow:auto;scrollbar-width:thin}
+
+.gov-card>label.coalition-choice{display:flex;gap:8px;align-items:center;line-height:1.4}.gov-card>input{box-sizing:border-box}.gov-card .news-entry button{width:100%}

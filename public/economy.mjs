@@ -16,8 +16,11 @@ export function initMarket(){return Object.fromEntries(Object.entries(goods).map
 export function initialBudget(id){return Math.max(30,Math.round(100*profile(id).scale))}
 export function migrateEconomy(state){state.market??=initMarket();state.economyVersion=1;for(const [id,n] of Object.entries(state.nations))n.economy??=newEconomy(id);return state}
 const goodKeys=Object.keys(goods),goodEntries=Object.entries(goods);
-function dailyProduction(e){const a=e.capacity;return {food:a.agriculture*.12,consumer:a.industry*.09+a.services*.025,materials:a.industry*.07}}
-function dailyNeeds(e){return {food:e.scale*3.5,consumer:e.scale*2.5,materials:e.scale*1.6}}
+export function dailyProduction(e){const a=e.capacity;return {food:a.agriculture*.12,consumer:a.industry*.09+a.services*.025,materials:a.industry*.07}}
+export function dailyNeeds(e){return {food:e.scale*3.5,consumer:e.scale*2.5,materials:e.scale*1.6}}
+// Base civilian supply forecast excludes agreements and individual factories.
+export function supplyOutlook(e,k){const demand=dailyNeeds(e)[k],production=dailyProduction(e)[k],stock=e.stock[k];return {demand,production,stock,net:production-demand,coverage:demand>0?stock/demand:0}}
+export function suggestedOrder(e,k,budget,reserve,price){const v=supplyOutlook(e,k),limit=Math.floor(Math.max(1,e.scale*5)*10)/10,target=v.demand*12;const desired=v.demand-v.production+(target-v.stock)/30;let qty=0;if(desired>0&&budget>reserve&&price>0)qty=Math.min(desired,limit,(budget-reserve)/(price*30));else if(desired<0&&v.stock>target&&v.net>0)qty=-Math.min(-desired,limit,v.net+(v.stock-target)/30);return Math.sign(qty)*Math.floor(Math.abs(qty)*10+1e-8)/10||0}
 export function advanceEconomy(state,days,prepared=false){if(!prepared){migrateEconomy(state);migrateFinance(state);migrateIndustry(state)}
  for(let d=0;d<days;d++){
  const pressure={food:0,consumer:0,materials:0},volume={food:0,consumer:0,materials:0};

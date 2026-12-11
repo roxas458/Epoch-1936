@@ -1,5 +1,5 @@
 import {legacyTax} from './finance.mjs';
-import {goods,economicAction} from './economy.mjs';
+import {goods,economicAction,suggestedOrder} from './economy.mjs';
 import {governmentState,govern,majority,coalitionSeats} from './government.mjs';
 import {effectiveProfile,toDay,dayLabel} from './politics.mjs';
 import {diplomacyAction,agreements,relation} from './diplomacy.mjs';
@@ -29,7 +29,7 @@ const tax=e.debt>e.scale*50||e.net<-.5*e.scale?Math.min(35,n.tax+2):e.welfare<35
 const desired=e.shortage>10?{education:15,health:20,infrastructure:35,administration:30}:e.welfare<45?{education:25,health:25,infrastructure:20,administration:30}:{education:20,health:20,infrastructure:25,administration:35};
 if(Object.keys(desired).some(k=>desired[k]!==e.allocations[k]))economicAction(s,id,{type:'spending',allocations:desired},t=>record(s,id,t));
 const needs={food:e.scale*3.5,consumer:e.scale*2.5,materials:e.scale*1.6};
-for(const k of Object.keys(goods)){const limit=Math.floor(Math.max(1,e.scale*5)*10)/10;const qty=e.stock[k]<needs[k]*4&&n.budget>reserve?Math.min(limit,Math.floor(needs[k]*10)/10):e.stock[k]>needs[k]*30?-Math.min(limit,Math.floor(needs[k]*5)/10):0;if(e.trade[k]!==qty)economicAction(s,id,{type:'tradeOrder',good:k,quantity:qty},t=>record(s,id,t))}
+let orderBudget=n.budget;for(const k of Object.keys(goods)){const qty=suggestedOrder(e,k,orderBudget,reserve,s.market[k]);orderBudget-=Math.max(0,qty)*s.market[k]*30;if(e.trade[k]!==qty)economicAction(s,id,{type:'tradeOrder',good:k,quantity:qty},t=>record(s,id,t))}
 if(e.debt>0&&n.budget>reserve*2){const amount=Math.floor(Math.min(e.debt,n.budget-reserve)*100)/100;if(amount>0&&amount<=e.debt)economicAction(s,id,{type:'repayDebt',amount},t=>record(s,id,t))}
 if(n.budget>=reserve+cost){const sector=e.stock.food<needs.food*4?'agriculture':e.stock.consumer<needs.consumer*4||e.stock.materials<needs.materials*4?'industry':'services';if(e.capacity[sector]<1000*e.scale)economicAction(s,id,{type:'developSector',sector},t=>record(s,id,t))}
 }

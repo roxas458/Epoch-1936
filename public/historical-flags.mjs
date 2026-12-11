@@ -255,16 +255,18 @@ export const historicalFlags=Object.freeze({
     "note": "Нейтральное обозначение государства; символика нацистской диктатуры не используется в игровом оформлении."
   },
   "PRT": {
-    "source": "https://commons.wikimedia.org/wiki/Timeline_of_national_flags",
-    "note": "Исторический флаг ещё не сверён. Современный флаг не подставляется."
+    "file": "Flag of Portugal (official).svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Portugal_(official).svg",
+    "note": "Изображение исторического флага, соответствующего периоду начала сценария (1 января 1936). Источник: Wikimedia Commons."
   },
   "TUR": {
     "source": "https://commons.wikimedia.org/wiki/Timeline_of_national_flags",
     "note": "Исторический флаг ещё не сверён. Современный флаг не подставляется."
   },
   "ALB": {
-    "source": "https://commons.wikimedia.org/wiki/Timeline_of_national_flags",
-    "note": "Исторический флаг ещё не сверён. Современный флаг не подставляется."
+    "file": "Flag of Albania (1934–1939).svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Albania_(1934%E2%80%931939).svg",
+    "note": "Изображение исторического флага, соответствующего периоду начала сценария (1 января 1936). Источник: Wikimedia Commons."
   },
   "AND": {
     "source": "https://commons.wikimedia.org/wiki/Timeline_of_national_flags",
@@ -283,52 +285,62 @@ export const historicalFlags=Object.freeze({
     "note": "Исторический флаг ещё не сверён. Современный флаг не подставляется."
   },
   "AUS": {
-    "source": "https://commons.wikimedia.org/wiki/Timeline_of_national_flags",
-    "note": "Исторический флаг ещё не сверён. Современный флаг не подставляется."
+    "file": "Flag of Australia (converted).svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Australia_(converted).svg",
+    "note": "Изображение исторического флага, соответствующего периоду начала сценария (1 января 1936). Источник: Wikimedia Commons."
   },
   "NZL": {
-    "source": "https://commons.wikimedia.org/wiki/Timeline_of_national_flags",
-    "note": "Исторический флаг ещё не сверён. Современный флаг не подставляется."
+    "file": "Flag of New Zealand.svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Flag_of_New_Zealand.svg",
+    "note": "Изображение исторического флага, соответствующего периоду начала сценария (1 января 1936). Источник: Wikimedia Commons."
   },
   "MEX": {
-    "source": "https://commons.wikimedia.org/wiki/Timeline_of_national_flags",
-    "note": "Исторический флаг ещё не сверён. Современный флаг не подставляется."
+    "file": "Flag of Mexico (1934-1968).svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Mexico_(1934-1968).svg",
+    "note": "Изображение исторического флага, соответствующего периоду начала сценария (1 января 1936). Источник: Wikimedia Commons."
   },
   "GTM": {
     "source": "https://commons.wikimedia.org/wiki/Timeline_of_national_flags",
     "note": "Исторический флаг ещё не сверён. Современный флаг не подставляется."
   },
   "SLV": {
-    "source": "https://commons.wikimedia.org/wiki/Timeline_of_national_flags",
-    "note": "Исторический флаг ещё не сверён. Современный флаг не подставляется."
+    "file": "Flag of El Salvador.svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Flag_of_El_Salvador.svg",
+    "note": "Изображение исторического флага, соответствующего периоду начала сценария (1 января 1936). Источник: Wikimedia Commons."
   },
   "HND": {
-    "source": "https://commons.wikimedia.org/wiki/Timeline_of_national_flags",
-    "note": "Исторический флаг ещё не сверён. Современный флаг не подставляется."
+    "file": "Flag of Honduras (1898–1949).svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Honduras_(1898%E2%80%931949).svg",
+    "note": "Изображение исторического флага, соответствующего периоду начала сценария (1 января 1936). Источник: Wikimedia Commons."
   },
   "NIC": {
-    "source": "https://commons.wikimedia.org/wiki/Timeline_of_national_flags",
-    "note": "Исторический флаг ещё не сверён. Современный флаг не подставляется."
+    "file": "Flag of Nicaragua (1908–1971).svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Nicaragua_(1908%E2%80%931971).svg",
+    "note": "Изображение исторического флага, соответствующего периоду начала сценария (1 января 1936). Источник: Wikimedia Commons."
   },
   "HTI": {
-    "source": "https://commons.wikimedia.org/wiki/Timeline_of_national_flags",
-    "note": "Исторический флаг ещё не сверён. Современный флаг не подставляется."
+    "file": "Flag of Haiti.svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Haiti.svg",
+    "note": "Изображение исторического флага, соответствующего периоду начала сценария (1 января 1936). Источник: Wikimedia Commons."
   },
   "DOM": {
     "source": "https://commons.wikimedia.org/wiki/Timeline_of_national_flags",
     "note": "Исторический флаг ещё не сверён. Современный флаг не подставляется."
   },
   "VEN": {
-    "source": "https://commons.wikimedia.org/wiki/Timeline_of_national_flags",
-    "note": "Исторический флаг ещё не сверён. Современный флаг не подставляется."
+    "file": "Flag of Venezuela (1930–2006).svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Venezuela_(1930%E2%80%932006).svg",
+    "note": "Изображение исторического флага, соответствующего периоду начала сценария (1 января 1936). Источник: Wikimedia Commons."
   },
   "PER": {
-    "source": "https://commons.wikimedia.org/wiki/Timeline_of_national_flags",
-    "note": "Исторический флаг ещё не сверён. Современный флаг не подставляется."
+    "file": "Flag of Peru (state).svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Peru_(state).svg",
+    "note": "Изображение исторического флага, соответствующего периоду начала сценария (1 января 1936). Источник: Wikimedia Commons."
   },
   "PRY": {
-    "source": "https://commons.wikimedia.org/wiki/Timeline_of_national_flags",
-    "note": "Исторический флаг ещё не сверён. Современный флаг не подставляется."
+    "file": "Flag of Paraguay (1842–1954).svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Paraguay_(1842%E2%80%931954).svg",
+    "note": "Изображение исторического флага, соответствующего периоду начала сценария (1 января 1936). Источник: Wikimedia Commons."
   },
   "URY": {
     "source": "https://commons.wikimedia.org/wiki/Timeline_of_national_flags",
@@ -339,12 +351,14 @@ export const historicalFlags=Object.freeze({
     "note": "Исторический флаг ещё не сверён. Современный флаг не подставляется."
   },
   "BRA": {
-    "source": "https://commons.wikimedia.org/wiki/Timeline_of_national_flags",
-    "note": "Исторический флаг ещё не сверён. Современный флаг не подставляется."
+    "file": "Flag of Brazil (1889–1960).svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Brazil_(1889%E2%80%931960).svg",
+    "note": "Изображение исторического флага, соответствующего периоду начала сценария (1 января 1936). Источник: Wikimedia Commons."
   },
   "EGY": {
-    "source": "https://commons.wikimedia.org/wiki/Timeline_of_national_flags",
-    "note": "Исторический флаг ещё не сверён. Современный флаг не подставляется."
+    "file": "Flag of Egypt (1922-1958).svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Egypt_(1922-1958).svg",
+    "note": "Изображение исторического флага, соответствующего периоду начала сценария (1 января 1936). Источник: Wikimedia Commons."
   },
   "ETH": {
     "source": "https://commons.wikimedia.org/wiki/Timeline_of_national_flags",
@@ -359,8 +373,9 @@ export const historicalFlags=Object.freeze({
     "note": "Исторический флаг ещё не сверён. Современный флаг не подставляется."
   },
   "IRQ": {
-    "source": "https://commons.wikimedia.org/wiki/Timeline_of_national_flags",
-    "note": "Исторический флаг ещё не сверён. Современный флаг не подставляется."
+    "file": "Flag of Iraq (1924–1959).svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Iraq_(1924%E2%80%931959).svg",
+    "note": "Изображение исторического флага, соответствующего периоду начала сценария (1 января 1936). Источник: Wikimedia Commons."
   },
   "SAU": {
     "source": "https://commons.wikimedia.org/wiki/Timeline_of_national_flags",
@@ -375,8 +390,9 @@ export const historicalFlags=Object.freeze({
     "note": "Исторический флаг ещё не сверён. Современный флаг не подставляется."
   },
   "AFG": {
-    "source": "https://commons.wikimedia.org/wiki/Timeline_of_national_flags",
-    "note": "Исторический флаг ещё не сверён. Современный флаг не подставляется."
+    "file": "Flag of Afghanistan (1931–1973).svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Afghanistan_(1931%E2%80%931973).svg",
+    "note": "Изображение исторического флага, соответствующего периоду начала сценария (1 января 1936). Источник: Wikimedia Commons."
   },
   "NPL": {
     "source": "https://commons.wikimedia.org/wiki/Timeline_of_national_flags",
@@ -387,8 +403,9 @@ export const historicalFlags=Object.freeze({
     "note": "Исторический флаг ещё не сверён. Современный флаг не подставляется."
   },
   "MNG": {
-    "source": "https://commons.wikimedia.org/wiki/Timeline_of_national_flags",
-    "note": "Исторический флаг ещё не сверён. Современный флаг не подставляется."
+    "file": "Flag of Mongolia (1924–1940).svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Mongolia_(1924%E2%80%931940).svg",
+    "note": "Изображение исторического флага, соответствующего периоду начала сценария (1 января 1936). Источник: Wikimedia Commons."
   },
   "TUV": {
     "source": "https://commons.wikimedia.org/wiki/Timeline_of_national_flags",

@@ -10,7 +10,7 @@ export class RoomEngine {
  changed(r){r.revision++;r.eventRevision++}
  join(r,b){if(!Object.hasOwn(countries,b.id)||[...r.players.values()].some(p=>p.id===b.id))throw Error('Страна недоступна или занята');const key=token();r.players.set(key,{id:b.id});this.changed(r);return {key,...this.view(r)}}
  act(r,b){const player=r.players.get(b.key);if(!player)throw Error('Сначала выберите страну');const a=b.action;if(a?.type==='setClock'||a?.type==='tick'){if(b.host!==r.host)throw Error('Время управляется создателем комнаты')}
- if(a?.type==='setClock'){this.tickRoom(r,this.now());setSpeed(r.clock,a.speed,this.now())}else apply(r.state,player.id,a);this.changed(r);return this.view(r)}
- tickRoom(r,now){const days=clockStep(r.clock,now);if(days){advanceDays(r.state,days);r.revision++}}
+ if(a?.type==='setClock'){this.tickRoom(r,this.now());setSpeed(r.clock,a.speed,this.now())}else apply(r.state,player.id,a,[...r.players.values()].map(p=>p.id));this.changed(r);return this.view(r)}
+ tickRoom(r,now){const days=clockStep(r.clock,now);if(days){advanceDays(r.state,days,[...r.players.values()].map(p=>p.id));r.revision++}}
  tick(){const now=this.now();for(const [code,r] of this.rooms){if(now-r.lastActive>6*3600000){this.rooms.delete(code);continue}this.tickRoom(r,now)}}
 }

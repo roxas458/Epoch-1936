@@ -1,0 +1,2 @@
+export function canManage(player,view,{room=false,spectator=false,phase='running',key=true}={}){return typeof player==='string'&&player===view&&!spectator&&(!room||phase==='running'&&!!key)}
+export const navGroups=Object.freeze([{id:'state',name:'Государство',tabs:['government','politics','elections']},{id:'economy',name:'Экономика',tabs:['economy','trade','society']},{id:'foreign',name:'Дипломатия',tabs:['diplomacy','league']},{id:'development',name:'Развитие',tabs:['regions','science','scenarios']},{id:'world',name:'Мир',tabs:['news','multiplayer']}]);

@@ -1,3 +1,4 @@
+import {historicalCabinets} from './historical-cabinets.mjs';
 import {historicalProfiles} from './historical-profiles.mjs';
 import {billAgenda,partyAgenda} from './parliament-model.mjs';
 import {partyData} from './party-data.mjs';
@@ -23,6 +24,7 @@ profiles.FIN={form:'Парламентская республика с през�
 profiles.IRL={form:'Ирландское Свободное государство',constitution:'Конституция 1922 года с изменениями',head:'Георг V',premier:'Имон де Валера',cabinet:[],mode:'parliamentary',parties:[],coalition:[],lower:null,upper:null,seatNote:''};
 profiles.BEL.head='Леопольд III';profiles.BEL.premier='Поль ван Зеланд';
 profiles.CZE={form:'Парламентская республика',constitution:'Конституционная хартия 1920 года',head:'Эдвард Бенеш',premier:'Милан Годжа',cabinet:[],mode:'parliamentary',parties:[],coalition:[],lower:null,upper:null,seatNote:''};
+profiles.ISL={form:'Королевство в личной унии с Данией',constitution:'Конституция 1920 года',head:'Кристиан X',premier:'Херманн Йоунассон',cabinet:[],mode:'parliamentary',parties:[],coalition:[],lower:null,upper:null,seatNote:''};
 for(const [id,d] of Object.entries(partyData)){const p=profiles[id];p.parties=[...d.parties];p.coalition=[...d.coalition];p.lower=seats(d.name,[...d.seats],true);if(p.upper)p.upper={...p.upper,groups:p.parties.map((_,i)=>p.upper.groups[i]||0),verified:false};p.source=d.source;p.seatNote='Нижняя палата: результаты последних выборов '+d.date+'. '+d.note+' Верхняя палата, если есть, — условная модель.';p.partyVersion=d.colors?3:2}
 // Civilian cabinet snapshot, 1 January 1936. Sources refer to the dated historical cabinets.
 const cabinetRecords={
@@ -232,6 +234,10 @@ Object.assign(profiles.SWE,{head:'Густав V',premier:'Пер Альбин �
 profiles.JPN={form:'Императорская конституционная монархия',constitution:'Конституция Японской империи 1889 года',head:'Император Хирохито',premier:'Окада Кэйсукэ',mode:'restricted',parties:[],coalition:[],lower:null,upper:null,seatNote:'Исторический состав нижней палаты доступен в архиве. Особенности Имперского парламента не моделируются.',source:'https://en.wikipedia.org/wiki/1932_Japanese_general_election'};
 profiles.CHE={...governmentProfile({id:'CHE',system:'parl'}),form:'Федеративная республика с коллегиальным Федеральным советом',constitution:'Федеральная конституция 1874 года',head:'Федеральный совет (президент на 1936 год — Альберт Мейер)',premier:'Федеральный совет',seatNote:'Исторический состав палат доступен в архиве. Свободный парламентский режим игры остаётся условным и не воспроизводит коллегиальную систему Швейцарии.'};
 for(const [id,r] of Object.entries(cabinetRecords)){profiles[id].cabinet=r.cabinet;profiles[id].cabinetSource=r.source}
+for(const [id,r] of Object.entries(historicalCabinets)){const p=profiles[id];p.cabinet=r.offices;p.cabinetSource=r.source;if(r.head)p.head=r.head;if(r.premier)p.premier=r.premier;}
+profiles.ISL.upper=seats('Верхняя палата Альтинга',[6,6,3,1,0],true);
+profiles.ISL.upperSource=partyData.ISL.source;
+profiles.ISL.seatNote='Обе палаты: результаты выборов 24 июня 1934 года. Последующие переходы не учтены.';
 export const detailedCountries=[...new Set([...Object.keys(profiles),...Object.keys(historicalProfiles)])];
 export function governmentProfile(country){if(Object.hasOwn(profiles,country.id))return profiles[country.id];const democratic=['pres','parl'].includes(country.system);const history=historicalProfiles[country.id];return {form:history?.form||'Предварительная классификация '+country.system,constitution:history?.constitution||null,head:history?.head||country.leader||null,premier:history?.premier||null,cabinet:[],mode:democratic?(country.system==='pres'?'presidential':'parliamentary'):'restricted',parties:democratic?['Модельная группа A','Модельная группа B','Модельная группа C','Модельная группа D']:[],coalition:democratic?[0,1]:[],lower:democratic?seats('Законодательное собрание (условные голоса)',[30,26,32,12]):null,upper:null,seatNote:'Исторические партии не проверены для игровой модели. Здесь условные группы, а не реальные партии.',source:history?.source||null}}
 export function governmentState(n,p){return n.government||{coalition:[...p.coalition],cabinet:{},crises:0,caretaker:false,confidence:0,bills:{},reformed:false}}

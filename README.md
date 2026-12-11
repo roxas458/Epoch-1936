@@ -117,3 +117,10 @@ Historical archive separate from gameplay politics, new referenced records for U
 
 ### RC3 flag coverage extension
 87 of 90 entities have a referenced image or simplified vector. Ten dependent territories use the British administrative flag, not a verified local ensign. Bhutan had no documented national flag in 1936, Andorra's exact design is unresolved, and Germany uses a neutral country code. Remote image availability is not guaranteed. The historical archive remains distinct from the alternate-history mechanics.
+
+
+### 1.0.0 RC4.1 — Historical Cabinets & Political Parties
+
+- Dated, sourced civilian cabinet snapshots for GBR, CAN, NOR, NLD, NZL and ESP (partial portfolios, separate from simulated coalitions).
+- Iceland: 1934 election results for both chambers, five parliamentary groups and migration version.
+- Fixed missing historical module in HTTP static allowlist; added regression checks.

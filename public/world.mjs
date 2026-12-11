@@ -1,0 +1,89 @@
+// Starter registry: dates/statuses require further historical audit. Economic values are game balance, not archival statistics.
+const rows=`USA|США|Вашингтон|pres|Франклин Рузвельт
+GBR|Великобритания|Лондон|parl|Стэнли Болдуин
+FRA|Франция|Париж|parl|Пьер Лаваль
+DEU|Германия|Берлин|auth|Адольф Гитлер
+SUN|СССР|Москва|auth|Иосиф Сталин
+ITA|Италия|Рим|auth|Бенито Муссолини
+JPN|Япония|Токио|auth|Окада Кэйсукэ
+CHN|Китайская Республика|Нанкин|auth|
+POL|Польша|Варшава|auth|
+ESP|Испания|Мадрид|parl|
+PRT|Португалия|Лиссабон|auth|
+AUT|Австрия|Вена|auth|
+CZE|Чехословакия|Прага|parl|
+HUN|Венгрия|Будапешт|auth|
+ROU|Румыния|Бухарест|parl|
+BGR|Болгария|София|auth|
+YUG|Югославия|Белград|auth|
+GRC|Греция|Афины|parl|
+TUR|Турция|Анкара|auth|
+ALB|Албания|Тирана|auth|
+NOR|Норвегия|Осло|parl|
+SWE|Швеция|Стокгольм|parl|
+FIN|Финляндия|Хельсинки|parl|
+DNK|Дания|Копенгаген|parl|
+ISL|Исландия|Рейкьявик|parl|
+EST|Эстония|Таллин|auth|
+LVA|Латвия|Рига|auth|
+LTU|Литва|Каунас|auth|
+NLD|Нидерланды|Гаага|parl|
+BEL|Бельгия|Брюссель|parl|
+LUX|Люксембург|Люксембург|parl|
+CHE|Швейцария|Берн|parl|
+IRL|Ирландское Свободное государство|Дублин|parl|
+AND|Андорра|Андорра-ла-Велья|other|
+MCO|Монако|Монако|other|
+LIE|Лихтенштейн|Вадуц|other|
+SMR|Сан-Марино|Сан-Марино|auth|
+VAT|Ватикан|Ватикан|other|
+CAN|Канада|Оттава|parl|
+AUS|Австралия|Канберра|parl|
+NZL|Новая Зеландия|Веллингтон|parl|
+ZAF|Южно-Африканский Союз|Претория|parl|
+MEX|Мексика|Мехико|pres|
+GTM|Гватемала|Гватемала|auth|
+SLV|Сальвадор|Сан-Сальвадор|auth|
+HND|Гондурас|Тегусигальпа|auth|
+NIC|Никарагуа|Манагуа|pres|
+CRI|Коста-Рика|Сан-Хосе|pres|
+PAN|Панама|Панама|pres|
+CUB|Куба|Гавана|pres|
+HTI|Гаити|Порт-о-Пренс|pres|
+DOM|Доминиканская Республика|Санто-Доминго|auth|
+COL|Колумбия|Богота|pres|
+VEN|Венесуэла|Каракас|auth|
+ECU|Эквадор|Кито|auth|
+PER|Перу|Лима|auth|
+BOL|Боливия|Сукре|pres|
+PRY|Парагвай|Асунсьон|pres|
+URY|Уругвай|Монтевидео|auth|
+ARG|Аргентина|Буэнос-Айрес|pres|
+BRA|Бразилия|Рио-де-Жанейро|pres|
+CHL|Чили|Сантьяго|pres|
+EGY|Египет|Каир|parl|
+ETH|Эфиопия|Аддис-Абеба|other|
+LBR|Либерия|Монровия|pres|
+IRN|Иран|Тегеран|auth|
+IRQ|Ирак|Багдад|parl|
+SAU|Саудовская Аравия|Эр-Рияд|other|
+YEM|Йемен|Сана|other|
+OMN|Маскат и Оман|Маскат|other|
+AFG|Афганистан|Кабул|other|
+NPL|Непал|Катманду|other|
+BTN|Бутан|Пунакха|other|
+THA|Сиам|Бангкок|auth|
+MNG|Монголия|Улан-Батор|auth|
+TUV|Тувинская Народная Республика|Кызыл|auth|
+TIB|Тибет (де-факто)|Лхаса|other|
+MAN|Маньчжоу-го (зависимое государство)|Синьцзин|auth|
+PHL|Содружество Филиппин|Манила|pres|
+IND|Британская Индия|Нью-Дели|dep|
+DAN|Вольный город Данциг|Данциг|auth|`;
+export const countries=Object.fromEntries(rows.split('\n').map(line=>{const [id,name,capital,system,leader]=line.split('|');return [id,{id,name,capital,system,leader}]}));
+export const systems={pres:'Президентская республика (модель)',parl:'Парламентская система (модель)',auth:'Авторитарная система (модель)',other:'Особая система (не моделируется)',dep:'Зависимая территория'};
+export const parties=['Социал-демократы','Либералы','Консерваторы','Прочие'];
+export const laws={education:{name:'Расширение образования',cost:18,stability:4,votes:[1,1,0,1]},health:{name:'Доступное здравоохранение',cost:24,stability:5,votes:[1,1,0,0]},infrastructure:{name:'Общественная инфраструктура',cost:20,stability:3,votes:[1,1,1,0]}};
+export const initial=()=>({day:0,nations:Object.fromEntries(Object.keys(countries).map(id=>[id,{budget:100,stability:60,tax:20,seats:[30,26,32,12],laws:[],elections:0,relations:{},lastElection:0}])),log:['1 января 1936 г. — начало сценария.']});
+export const date=d=>new Date(Date.UTC(1936,0,1+d)).toISOString().slice(0,10);
+export function apply(state,id,action){const n=state.nations[id],c=countries[id];if(!n||!action||typeof action!=='object')throw Error('Неверное действие'); const note=t=>{state.log.unshift(`${date(state.day)} · ${c.name}: ${t}`);state.log=state.log.slice(0,35)};switch(action.type){case 'tick':{const days=action.days;if(![1,7,30].includes(days))throw Error('Недопустимый период');state.day+=days;for(const x of Object.values(state.nations)){x.budget=Math.min(999999,x.budget+days*(x.tax/10-.5));x.stability=Math.max(0,Math.min(100,x.stability+days*(20-x.tax)/100));}break;}case 'tax':if(!Number.isInteger(action.value)||action.value<10||action.value>40)throw Error('Налог: 10–40%');n.tax=action.value;note('изменён налог');break;case 'law':{if(!['parl','pres'].includes(c.system))throw Error('Для этой политической системы парламентская механика пока недоступна');const l=Object.hasOwn(laws,action.key)?laws[action.key]:null;if(!l||n.laws.includes(action.key)||n.budget<l.cost)throw Error('Закон недоступен');const yes=n.seats.reduce((s,v,i)=>s+v*l.votes[i],0);if(yes<=50){note(`закон отклонён (${yes} из 100)`);break;}n.budget-=l.cost;n.stability=Math.min(100,n.stability+l.stability);n.laws.push(action.key);note(`принят закон: ${l.name} (${yes} из 100)`);break;}case 'election':{if(!['parl','pres'].includes(c.system)||state.day-n.lastElection<90)throw Error('Выборы доступны через 90 игровых дней в поддерживаемых системах');const change=Math.round((n.stability-50)/8);n.seats=[30+change,26,32-change,12];n.lastElection=state.day;n.elections++;note('проведены выборы (условная модель)');break;}case 'relations':if(!Object.hasOwn(countries,action.target)||action.target===id||n.budget<5)throw Error('Дипломатическое действие недоступно');n.budget-=5;n.relations[action.target]=Math.min(100,(n.relations[action.target]||0)+10);note(`улучшены отношения с ${countries[action.target].name}`);break;default:throw Error('Неизвестное действие');}return state;}

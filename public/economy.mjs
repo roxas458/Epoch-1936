@@ -1,0 +1,46 @@
+// Fictional balance parameters, not archival GDP or population statistics.
+export const goods=Object.freeze({food:{name:'Продовольствие',base:0.12},consumer:{name:'Потребительские товары',base:0.22},materials:{name:'Строительные материалы',base:0.18}});
+export const sectors=Object.freeze({agriculture:'Сельское хозяйство',industry:'Гражданская промышленность',services:'Услуги'});
+export const spending=Object.freeze({education:'Образование',health:'Здравоохранение',infrastructure:'Инфраструктура',administration:'Управление'});
+const profiles={
+ USA:[4.2,128,22,39,39],GBR:[1.6,47,15,40,45],FRA:[1,42,29,34,37],DEU:[2.1,67,23,44,33],SUN:[2.6,165,48,33,19],ITA:[.85,43,40,30,30],JPN:[1.1,70,42,35,23],CHN:[1.7,450,72,14,14],IND:[1.4,350,70,15,15],POL:[.56,34,58,25,17],ESP:[.48,25,47,27,26],CAN:[.65,11,35,32,33],AUS:[.43,7,37,25,38],BRA:[.65,39,62,18,20],MEX:[.4,18,59,21,20],ARG:[.43,13,45,26,29],NLD:[.38,8,25,33,42],BEL:[.4,8,18,49,33],CHE:[.24,4,22,42,36],SWE:[.29,6,28,36,36],CZE:[.43,15,30,43,27],TUR:[.37,16,65,18,17],EGY:[.23,16,62,19,19],PHL:[.2,14,65,17,18],NZL:[.14,1.6,43,22,35]
+};
+const clamp=(v,lo,hi)=>Math.min(hi,Math.max(lo,v));
+const round=v=>Math.round(v*10000)/10000;
+export function profile(id){const p=Object.hasOwn(profiles,id)?profiles[id]:null;return p?{scale:p[0],population:p[1]*1e6,shares:p.slice(2),estimated:true}:{scale:.18,population:null,shares:[50,25,25],estimated:false}}
+export function newEconomy(id){const p=profile(id);return {population:p.population,scale:p.scale,capacity:Object.fromEntries(Object.keys(sectors).map((k,i)=>[k,round(p.shares[i]*p.scale)])),allocations:{education:15,health:15,infrastructure:20,administration:50},stock:{food:round(60*p.scale),consumer:round(30*p.scale),materials:round(30*p.scale)},trade:{food:0,consumer:0,materials:0},debt:0,unemployment:12,welfare:50,prices:1,output:100*p.scale,revenue:0,expenses:0,tradeBalance:0,net:0,shortage:0,history:[]}}
+export function economyOf(n,id){return n.economy||newEconomy(id)}
+export function initMarket(){return Object.fromEntries(Object.entries(goods).map(([k,v])=>[k,v.base]))}
+export function initialBudget(id){return Math.max(30,Math.round(100*profile(id).scale))}
+export function migrateEconomy(state){state.market??=initMarket();state.economyVersion=1;for(const [id,n] of Object.entries(state.nations))n.economy??=newEconomy(id);return state}
+function dailyProduction(e){const a=e.capacity;return {food:a.agriculture*.12,consumer:a.industry*.09+a.services*.025,materials:a.industry*.07}}
+function dailyNeeds(e){return {food:e.scale*3.5,consumer:e.scale*2.5,materials:e.scale*1.6}}
+export function advanceEconomy(state,days){migrateEconomy(state);
+ for(let d=0;d<days;d++){
+ const pressure={food:0,consumer:0,materials:0},volume={food:0,consumer:0,materials:0};
+ for(const [id,n] of Object.entries(state.nations)){
+ const e=n.economy,prod=dailyProduction(e),need=dailyNeeds(e);let shortage=0,tradeBalance=0;
+ for(const k of Object.keys(goods)){const price=state.market[k],desired=e.trade[k];let supply=e.stock[k]+prod[k];const sold=desired<0?Math.min(-desired,Math.max(0,supply-need[k])):0;const bought=desired>0?Math.min(desired,Math.max(0,n.budget+tradeBalance)/price):0;tradeBalance+=(sold-bought)*price;supply+=bought-sold;pressure[k]+=bought-sold;volume[k]+=bought+sold;shortage+=Math.max(0,need[k]-supply)/Math.max(need[k],.01);e.stock[k]=round(clamp(supply-need[k],0,1000*e.scale))}
+ const a=e.allocations,capacity=Object.values(e.capacity).reduce((x,y)=>x+y,0);
+ e.output=round(capacity*(1-e.unemployment/100)*(1-.12*shortage));
+ e.revenue=round(e.output*n.tax/100*.1);
+ e.expenses=round(e.scale*.5+e.output*.006+(a.education+a.health+a.infrastructure)*e.scale*.006+e.debt*.0001);
+ e.tradeBalance=round(tradeBalance);e.net=round(e.revenue-e.expenses+tradeBalance);e.shortage=round(shortage/3*100);
+ let cash=n.budget+e.net;if(cash<0){e.debt=round(Math.min(1e9,e.debt-cash));cash=0}n.budget=round(clamp(cash,0,999999));
+ const jobs=(a.infrastructure-20)*.002+capacity/(100*e.scale)*.012-.02-shortage*.04;
+ e.unemployment=round(clamp(e.unemployment-jobs,2,45));e.welfare=round(clamp(e.welfare+((a.education+a.health)-30)*.003-shortage*.08+(n.laws.includes('health')?.01:0),0,100));e.prices=round(clamp(e.prices+(shortage*.0007)-.00005,.5,5));n.stability=round(clamp(n.stability+(20-n.tax)*.001+(e.welfare-50)*.0003-shortage*.02,0,100));
+ if(e.population!==null)e.population=Math.min(2e9,e.population*(1+clamp(.00002+(e.welfare-50)*.0000002-shortage*.000005,-.00002,.00005)));
+ if((state.day+d+1)%30===0){e.history.push({day:state.day+d+1,output:e.output,budget:n.budget,unemployment:e.unemployment,welfare:e.welfare});if(e.history.length>36)e.history.shift()}
+ }
+ for(const [k,g] of Object.entries(goods)){const p=state.market[k];state.market[k]=round(clamp(p*(1+clamp(pressure[k]/Math.max(100,volume[k])*.012,-.02,.02))+(g.base-p)*.002,g.base*.3,g.base*4))}
+ }return state
+}
+export function economicAction(state,id,a,note){const n=state.nations[id],e=economyOf(n,id);
+ switch(a.type){
+ case 'spending':{const v=a.allocations;if(!v||typeof v!=='object'||Object.keys(v).length!==4||Object.keys(spending).some(k=>!Object.hasOwn(v,k)||!Number.isInteger(v[k])||v[k]<0||v[k]>100)||Object.keys(spending).reduce((s,k)=>s+v[k],0)!==100)throw Error('Распределение расходов должно составлять 100%');e.allocations=Object.fromEntries(Object.keys(spending).map(k=>[k,v[k]]));note('изменено распределение расходов');break}
+ case 'developSector':{if(!Object.hasOwn(sectors,a.sector))throw Error('Неизвестная отрасль');const cost=Math.max(5,Math.round(e.scale*12));if(n.budget<cost||e.capacity[a.sector]>=1000*e.scale)throw Error('Недостаточно средств или достигнут предел');n.budget-=cost;e.capacity[a.sector]=round(e.capacity[a.sector]+Math.max(.5,e.scale*2));note('гражданские инвестиции: '+sectors[a.sector]);break}
+ case 'tradeOrder':{if(!Object.hasOwn(goods,a.good)||!Number.isFinite(a.quantity)||Math.abs(a.quantity)>Math.max(1,e.scale*5)||Math.round(a.quantity*10)!==a.quantity*10)throw Error('Недопустимый торговый заказ');e.trade[a.good]=a.quantity;note('торговый заказ: '+goods[a.good].name);break}
+ case 'repayDebt':{if(!Number.isFinite(a.amount)||a.amount<=0||a.amount>n.budget||a.amount>e.debt)throw Error('Недопустимая сумма погашения');n.budget=round(n.budget-a.amount);e.debt=round(e.debt-a.amount);note('погашение государственного долга');break}
+ default:throw Error('Неизвестное экономическое действие')
+ }n.economy=e;return state
+}

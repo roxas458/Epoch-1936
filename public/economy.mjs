@@ -27,8 +27,8 @@ export function advanceEconomy(state,days){migrateEconomy(state);
  e.expenses=round(e.scale*.5+e.output*.006+(a.education+a.health+a.infrastructure)*e.scale*.006+e.debt*.0001);
  e.tradeBalance=round(tradeBalance);e.net=round(e.revenue-e.expenses+tradeBalance);e.shortage=round(shortage/3*100);
  let cash=n.budget+e.net;if(cash<0){e.debt=round(Math.min(1e9,e.debt-cash));cash=0}n.budget=round(clamp(cash,0,999999));
- const jobs=(a.infrastructure-20)*.002+capacity/(100*e.scale)*.012-.02-shortage*.04;
- e.unemployment=round(clamp(e.unemployment-jobs,2,45));e.welfare=round(clamp(e.welfare+((a.education+a.health)-30)*.003-shortage*.08+(n.laws.includes('health')?.01:0),0,100));e.prices=round(clamp(e.prices+(shortage*.0007)-.00005,.5,5));n.stability=round(clamp(n.stability+(20-n.tax)*.001+(e.welfare-50)*.0003-shortage*.02,0,100));
+ const jobs=(a.infrastructure-20)*.002+capacity/(100*e.scale)*.012-.012-shortage*.04;
+ e.unemployment=round(clamp(e.unemployment-jobs,2,45));e.welfare=round(clamp(e.welfare+((a.education+a.health)-30)*.003-shortage*.08+(n.laws.includes('health')?.01:0),0,100));e.prices=Math.round(1e6*clamp(e.prices+(shortage*.0007)-.00005,.5,5))/1e6;n.stability=round(clamp(n.stability+(20-n.tax)*.001+(e.welfare-50)*.0003-shortage*.02,0,100));
  if(e.population!==null)e.population=Math.min(2e9,e.population*(1+clamp(.00002+(e.welfare-50)*.0000002-shortage*.000005,-.00002,.00005)));
  if((state.day+d+1)%30===0){e.history.push({day:state.day+d+1,output:e.output,budget:n.budget,unemployment:e.unemployment,welfare:e.welfare});if(e.history.length>36)e.history.shift()}
  }
@@ -38,8 +38,8 @@ export function advanceEconomy(state,days){migrateEconomy(state);
 export function economicAction(state,id,a,note){const n=state.nations[id],e=economyOf(n,id);
  switch(a.type){
  case 'spending':{const v=a.allocations;if(!v||typeof v!=='object'||Object.keys(v).length!==4||Object.keys(spending).some(k=>!Object.hasOwn(v,k)||!Number.isInteger(v[k])||v[k]<0||v[k]>100)||Object.keys(spending).reduce((s,k)=>s+v[k],0)!==100)throw Error('Распределение расходов должно составлять 100%');e.allocations=Object.fromEntries(Object.keys(spending).map(k=>[k,v[k]]));note('изменено распределение расходов');break}
- case 'developSector':{if(!Object.hasOwn(sectors,a.sector))throw Error('Неизвестная отрасль');const cost=Math.max(5,Math.round(e.scale*12));if(n.budget<cost||e.capacity[a.sector]>=1000*e.scale)throw Error('Недостаточно средств или достигнут предел');n.budget-=cost;e.capacity[a.sector]=round(e.capacity[a.sector]+Math.max(.5,e.scale*2));note('гражданские инвестиции: '+sectors[a.sector]);break}
- case 'tradeOrder':{if(!Object.hasOwn(goods,a.good)||!Number.isFinite(a.quantity)||Math.abs(a.quantity)>Math.max(1,e.scale*5)||Math.round(a.quantity*10)!==a.quantity*10)throw Error('Недопустимый торговый заказ');e.trade[a.good]=a.quantity;note('торговый заказ: '+goods[a.good].name);break}
+ case 'developSector':{if(!Object.hasOwn(sectors,a.sector))throw Error('Неизвестная отрасль');const cost=Math.max(5,Math.round(e.scale*12));if(n.budget<cost||e.capacity[a.sector]>=1000*e.scale)throw Error('Недостаточно средств или достигнут предел');n.budget-=cost;e.capacity[a.sector]=round(Math.min(1000*e.scale,e.capacity[a.sector]+Math.max(.5,e.scale*2)));note('гражданские инвестиции: '+sectors[a.sector]);break}
+ case 'tradeOrder':{if(!Object.hasOwn(goods,a.good)||!Number.isFinite(a.quantity)||Math.abs(a.quantity)>Math.max(1,e.scale*5)||Math.abs(Math.round(a.quantity*10)-a.quantity*10)>1e-8)throw Error('Недопустимый торговый заказ');e.trade[a.good]=a.quantity;note('торговый заказ: '+goods[a.good].name);break}
  case 'repayDebt':{if(!Number.isFinite(a.amount)||a.amount<=0||a.amount>n.budget||a.amount>e.debt)throw Error('Недопустимая сумма погашения');n.budget=round(n.budget-a.amount);e.debt=round(e.debt-a.amount);note('погашение государственного долга');break}
  default:throw Error('Неизвестное экономическое действие')
  }n.economy=e;return state

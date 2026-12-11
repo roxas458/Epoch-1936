@@ -124,3 +124,11 @@ Historical archive separate from gameplay politics, new referenced records for U
 - Dated, sourced civilian cabinet snapshots for GBR, CAN, NOR, NLD, NZL and ESP (partial portfolios, separate from simulated coalitions).
 - Iceland: 1934 election results for both chambers, five parliamentary groups and migration version.
 - Fixed missing historical module in HTTP static allowlist; added regression checks.
+
+
+### 1.0.0 RC4.2 — Historical Political Database Expansion
+
+- Ten historical political profiles across Europe, Asia and Latin America; three partial civilian cabinet snapshots (Turkey, Romania, Philippines).
+- Historical party rosters do not imply seat distributions or cabinet membership.
+- Fix header stacking order: navigation no longer overlays the File menu.
+- Version label updated and regression checks extended.

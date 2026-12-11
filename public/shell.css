@@ -18,3 +18,6 @@ header{height:var(--top);padding:10px 16px;gap:14px;background:var(--surface)!im
 .allocation-total{display:block;color:var(--gold);font-variant-numeric:tabular-nums;padding:7px 0}.allocation-total.invalid{color:#f4ad8d}.workspace-error button{margin:4px 0}
 
 .country-mark{position:relative;background:#354956!important;color:#e5cda2}.country-mark img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#263743}.historical-card svg{width:100%;height:auto;background:var(--surface);border:1px solid var(--line);border-radius:5px}.historical-card .eco-stat>span{display:flex;align-items:center;gap:6px;min-width:0}.historical-card a{font-size:11px}.historical-card .party-dot{flex:none}.historical-card .eco-stat b{min-width:30px;text-align:right}
+
+/* Header dropdown must paint above the command navigation stacking context. */
+header{z-index:12}

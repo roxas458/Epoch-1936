@@ -1,3 +1,4 @@
+import {renderEvents} from './events-ui.mjs';
 import {scenarios,programs,programCost,decisions,nationalGoals} from './scenarios.mjs';
 import {make,button} from './dom.mjs';
 import {date} from './world.mjs';
@@ -7,4 +8,4 @@ export function renderScenario(p,{state,selected,room,act,newGame}){const n=stat
 const goals=card(p,'Национальные цели');for(const g of nationalGoals(state,selected)){const row=make('div',undefined,'eco-stat');row.append(make('span',g.name),make('b',(g.value>=g.target?'✓ ':'')+Number(g.value).toFixed(1)+' / '+g.target));goals.append(row)}goals.append(make('small','Цели — текущие ориентиры; не условия победы над другими странами.'));
 const b=card(p,'Национальные программы');if(x.active)b.append(make('b',programs[x.active.key].name),make('small','Завершение: '+date(x.active.end)));for(const [key,v] of Object.entries(programs)){const done=x.completed.includes(key);b.append(make('b',v.name),make('small',v.description),button(done?'Завершена':'Запустить · '+programCost(n,key)+' ед. / '+v.days+' дн.',()=>act({type:'programStart',key}),locked||done||!!x.active||n.budget<programCost(n,key)))}
 const c=card(p,'События и решения');const pending=Object.entries(x.decisions).filter(([,d])=>d.status==='pending');if(!pending.length)c.append(make('small','Нет ожидающих решений. Первый обзор появится через несколько игровых месяцев.'));for(const [key,d] of pending){const e=decisions[key];c.append(make('b',e.name),make('small',e.body),make('small','Срок: '+date(d.expires)));for(const [id,o] of Object.entries(e.options))c.append(make('small',o.description),button(o.name+' · '+o.cost,()=>act({type:'scenarioDecision',key,option:id}),locked||n.budget<o.cost))}
-const h=card(p,'История решений');for(const r of x.history)h.append(make('small',date(r.day)+' · '+r.text));if(!x.history.length)h.append(make('small','Пока нет записей.'))}
+renderEvents(p,{state,selected,room,act});const h=card(p,'История решений');for(const r of x.history)h.append(make('small',date(r.day)+' · '+r.text));if(!x.history.length)h.append(make('small','Пока нет записей.'))}

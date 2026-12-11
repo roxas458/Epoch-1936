@@ -6,9 +6,9 @@ const token=()=>randomBytes(24).toString('hex');
 const safeName=s=>typeof s==='string'&&s.length<=40&&/^[\p{L}\p{N} ._-]+$/u.test(s);
 export class RoomEngine {
  constructor(now=Date.now){this.now=now;this.rooms=new Map()}
- create(b={}){if(this.rooms.size>=40)throw Error('Лимит комнат');let code;do{code=randomBytes(4).toString('hex')}while(this.rooms.has(code));const host=token(),r={host,state:initial(),players:new Map(),revision:0,eventRevision:0,clock:createClock(this.now()),lastActive:this.now(),name:'Партия '+code.toUpperCase(),public:b.public===true,phase:'lobby',chat:[],nextChat:1};this.rooms.set(code,r);return {code,host,...this.view(r)}}
+ create(b={}){if(this.rooms.size>=40)throw Error('Лимит комнат');let code;do{code=randomBytes(4).toString('hex')}while(this.rooms.has(code));const host=token(),r={host,state:initial(b.scenario??'classic'),players:new Map(),revision:0,eventRevision:0,clock:createClock(this.now()),lastActive:this.now(),name:'Партия '+code.toUpperCase(),public:b.public===true,phase:'lobby',chat:[],nextChat:1};this.rooms.set(code,r);return {code,host,...this.view(r)}}
  view(r){return {state:r.state,players:[...r.players.values()].filter(x=>x.id).map(x=>x.id),roster:[...r.players.values()].map(x=>({id:x.id,seat:x.seat,ready:x.ready,spectator:!x.id})),revision:r.revision,eventRevision:r.eventRevision,speed:r.clock.speed,phase:r.phase,name:r.name,public:r.public,chat:r.chat}}
- list(){return [...this.rooms].filter(([,r])=>r.public).map(([code,r])=>({code,name:r.name,phase:r.phase,players:[...r.players.values()].filter(x=>x.id).length,spectators:[...r.players.values()].filter(x=>!x.id).length,day:r.state.day}))}
+ list(){return [...this.rooms].filter(([,r])=>r.public).map(([code,r])=>({code,name:r.name,phase:r.phase,players:[...r.players.values()].filter(x=>x.id).length,spectators:[...r.players.values()].filter(x=>!x.id).length,day:r.state.day,scenario:r.state.scenario?.id||'classic'}))}
  get(code){return this.rooms.get(code)}
  touch(r){r.lastActive=this.now()}
  changed(r){r.revision++;r.eventRevision++;this.touch(r)}

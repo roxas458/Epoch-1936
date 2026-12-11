@@ -1,5 +1,5 @@
 import {randomBytes} from 'node:crypto';
-import {initial,apply,countries,advanceDays} from './public/world.mjs';
+import {initial,apply,countries,advanceDays,migrateWorld} from './public/world.mjs';
 import {createClock,clockStep,setSpeed} from './public/clock.mjs';
 import {phrases,maxPlayers,maxSpectators} from './public/network-protocol.mjs';
 const token=()=>randomBytes(24).toString('hex');
@@ -31,5 +31,5 @@ export class RoomEngine {
  tickRoom(r,now){if(r.phase!=='running')return;const days=clockStep(r.clock,now);if(days){advanceDays(r.state,days,this.controlled(r));r.revision++}}
  tick(){const now=this.now();for(const [code,r] of this.rooms){if(now-r.lastActive>6*3600000){this.rooms.delete(code);continue}this.tickRoom(r,now)}}
  checkpoint(){return {version:1,rooms:[...this.rooms].map(([code,r])=>({code,...r,players:[...r.players]}))}}
- restore(data){if(data?.version!==1||!Array.isArray(data.rooms)||data.rooms.length>40)throw Error('Неверное сохранение сервера');const now=this.now(),restored=new Map();for(const x of data.rooms){if(!/^[a-f0-9]{8}$/.test(x.code)||typeof x.host!=='string'||!Array.isArray(x.players)||!x.state?.nations||!Number.isSafeInteger(x.state.day)||!['lobby','running'].includes(x.phase)||x.players.length>maxPlayers+maxSpectators||!Number.isFinite(x.lastActive))throw Error('Повреждённая комната');if(now-x.lastActive>6*3600000)continue;const {code,...r}=x;r.players=new Map(x.players);r.clock=createClock(now,0);r.revision++;r.eventRevision++;restored.set(code,r)}this.rooms=restored;return restored.size}
+ restore(data){if(data?.version!==1||!Array.isArray(data.rooms)||data.rooms.length>40)throw Error('Неверное сохранение сервера');const now=this.now(),restored=new Map();for(const x of data.rooms){if(!/^[a-f0-9]{8}$/.test(x.code)||typeof x.host!=='string'||!Array.isArray(x.players)||!x.state?.nations||!Number.isSafeInteger(x.state.day)||!['lobby','running'].includes(x.phase)||x.players.length>maxPlayers+maxSpectators||!Number.isFinite(x.lastActive))throw Error('Повреждённая комната');if(now-x.lastActive>6*3600000)continue;const {code,...r}=x;r.players=new Map(x.players);migrateWorld(r.state);r.clock=createClock(now,0);r.revision++;r.eventRevision++;restored.set(code,r)}this.rooms=restored;return restored.size}
 }

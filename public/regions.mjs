@@ -1,6 +1,6 @@
 // Scenario date: 1936-01-01. Points identify administrative seats, not polygon boundaries.
 import {countries} from './world.mjs';
-export const censusSources={USA:{year:1930,url:'https://www.census.gov/library/publications/1931/dec/1930a-vol-01-population.html',name:'US Census Bureau'},CAN:{year:1931,url:'https://www65.statcan.gc.ca/acyb02/1967/acyb02_19670184001a-eng.htm',name:'Statistics Canada, Canada Year Book 1967'}};
+export const censusSources={JPN:{year:1935,url:'https://www.stat.go.jp/data/nenkan/71nenkan/zenbun/jp71/book/pageindices/index77.html',name:'Statistics Bureau of Japan, 1935 census (округлено до тысяч)'},USA:{year:1930,url:'https://www.census.gov/library/publications/1931/dec/1930a-vol-01-population.html',name:'US Census Bureau'},CAN:{year:1931,url:'https://www65.statcan.gc.ca/acyb02/1967/acyb02_19670184001a-eng.htm',name:'Statistics Canada, Canada Year Book 1967'}};
 const defaultTypes={USA:'Штат',CAN:'Провинция',AUS:'Штат',POL:'Воеводство',DEU:'Земля',FRA:'Департамент'};
 const raw=`USA|AL|Алабама|Монтгомери|-86.30|32.37|2646248
 USA|AZ|Аризона|Финикс|-112.07|33.45|435573
@@ -120,7 +120,54 @@ FRA|BDR|Буш-дю-Рон|Марсель|5.37|43.30||Департамент
 FRA|NOR|Нор|Лилль|3.06|50.63||Департамент
 FRA|GIR|Жиронда|Бордо|-0.58|44.84||Департамент
 FRA|BAS|Нижний Рейн|Страсбург|7.75|48.58||Департамент
-FRA|HGA|Верхняя Гаронна|Тулуза|1.44|43.60||Департамент`;
+FRA|HGA|Верхняя Гаронна|Тулуза|1.44|43.60||Департамент
+JPN|HK|Хоккайдо|Саппоро|141.35|43.06|3068000|Хоккайдо
+JPN|AO|Аомори|Аомори|140.74|40.82|967000|Префектура
+JPN|IW|Иватэ|Мориока|141.15|39.7|1046000|Префектура
+JPN|MY|Мияги|Сэндай|140.87|38.27|1235000|Префектура
+JPN|AK|Акита|Акита|140.1|39.72|1038000|Префектура
+JPN|YG|Ямагата|Ямагата|140.34|38.26|1117000|Префектура
+JPN|FS|Фукусима|Фукусима|140.47|37.76|1582000|Префектура
+JPN|IB|Ибараки|Мито|140.47|36.37|1549000|Префектура
+JPN|TC|Тотиги|Уцуномия|139.88|36.56|1195000|Префектура
+JPN|GM|Гумма|Маэбаси|139.06|36.39|1242000|Префектура
+JPN|ST|Сайтама|Урава|139.65|35.86|1529000|Префектура
+JPN|CB|Тиба|Тиба|140.12|35.61|1546000|Префектура
+JPN|TK|Токио|Токио|139.69|35.69|6370000|Префектура (Токио-фу)
+JPN|KN|Канагава|Иокогама|139.64|35.44|1840000|Префектура
+JPN|NG|Ниигата|Ниигата|139.04|37.92|1996000|Префектура
+JPN|TY|Тояма|Тояма|137.21|36.7|799000|Префектура
+JPN|IS|Исикава|Канадзава|136.66|36.56|768000|Префектура
+JPN|FI|Фукуи|Фукуи|136.22|36.06|647000|Префектура
+JPN|YN|Яманаси|Кофу|138.57|35.66|647000|Префектура
+JPN|NN|Нагано|Нагано|138.18|36.65|1714000|Префектура
+JPN|GF|Гифу|Гифу|136.76|35.42|1226000|Префектура
+JPN|SZ|Сидзуока|Сидзуока|138.38|34.98|1940000|Префектура
+JPN|AI|Айти|Нагоя|136.91|35.18|2863000|Префектура
+JPN|ME|Миэ|Цу|136.51|34.73|1175000|Префектура
+JPN|SG|Сига|Оцу|135.87|35.01|711000|Префектура
+JPN|KY|Киото|Киото|135.77|35.01|1703000|Префектура
+JPN|OS|Осака|Осака|135.5|34.69|4297000|Префектура
+JPN|HY|Хёго|Кобе|135.2|34.69|2923000|Префектура
+JPN|NR|Нара|Нара|135.8|34.69|620000|Префектура
+JPN|WK|Вакаяма|Вакаяма|135.17|34.23|864000|Префектура
+JPN|TT|Тоттори|Тоттори|134.24|35.5|490000|Префектура
+JPN|SM|Симанэ|Мацуэ|133.05|35.47|747000|Префектура
+JPN|OY|Окаяма|Окаяма|133.92|34.66|1333000|Префектура
+JPN|HR|Хиросима|Хиросима|132.46|34.39|1805000|Префектура
+JPN|YM|Ямагути|Ямагути|131.47|34.18|1191000|Префектура
+JPN|TS|Токусима|Токусима|134.55|34.07|729000|Префектура
+JPN|KG|Кагава|Такамацу|134.05|34.34|749000|Префектура
+JPN|EH|Эхимэ|Мацуяма|132.77|33.84|1165000|Префектура
+JPN|KC|Коти|Коти|133.53|33.56|715000|Префектура
+JPN|FK|Фукуока|Фукуока|130.4|33.59|2756000|Префектура
+JPN|SA|Сага|Сага|130.3|33.26|686000|Префектура
+JPN|NS|Нагасаки|Нагасаки|129.87|32.75|1297000|Префектура
+JPN|KM|Кумамото|Кумамото|130.71|32.8|1387000|Префектура
+JPN|OI|Оита|Оита|131.61|33.24|980000|Префектура
+JPN|MZ|Миядзаки|Миядзаки|131.42|31.91|824000|Префектура
+JPN|KS|Кагосима|Кагосима|130.56|31.6|1591000|Префектура
+JPN|ON|Окинава|Наха|127.68|26.21|592000|Префектура`;
 export const regions=Object.freeze(Object.fromEntries(raw.split('\n').map(line=>{const [country,code,name,seat,x,y,pop,type,parent]=line.split('|');const id=country+'-'+code;return [id,Object.freeze({id,country,name,seat,coordinates:[Number(x),Number(y)],population:pop?Number(pop):null,censusYear:pop?censusSources[country]?.year:null,type:type||defaultTypes[country],parent:parent||null})]})));
 const other=`USA|NY|Нью-Йорк|-74.01|40.71|6930446
 USA|IL|Чикаго|-87.63|41.88|3376438
@@ -173,9 +220,9 @@ ITA||Милан|9.19|45.46
 ITA||Неаполь|14.27|40.85
 ITA||Турин|7.69|45.07
 ITA||Венеция|12.32|45.44
-JPN||Осака|135.50|34.69
-JPN||Киото|135.77|35.01
-JPN||Кобе|135.20|34.69
+JPN|HK|Хакодате|140.73|41.77
+JPN|KN|Кавасаки|139.70|35.53
+JPN|FK|Курумэ|130.51|33.32
 CHN||Шанхай|121.47|31.23
 CHN||Бэйпин|116.41|39.90
 CHN||Гуанчжоу|113.26|23.13
@@ -210,7 +257,17 @@ AUS|VIC|Балларат|143.85|-37.56
 AUS|TAS|Лонсестон|147.14|-41.44
 FRA|GIR|Либурн|-0.24|44.92
 FRA|NOR|Рубе|3.17|50.69
-FRA|RHO|Вийёрбан|4.88|45.77`;
+FRA|RHO|Вийёрбан|4.88|45.77
+JPN|HK|Асахикава|142.36|43.77
+JPN|HY|Химэдзи|134.69|34.83
+JPN|OS|Сакаи|135.48|34.57
+JPN|AI|Тоёхаси|137.39|34.77
+JPN|SZ|Хамамацу|137.73|34.71
+JPN|HR|Курэ|132.57|34.25
+JPN|NS|Сасебо|129.72|33.18
+JPN|FK|Модзи|130.95|33.90
+JPN|ON|Сюри|127.72|26.22
+JPN|KS|Каноя|130.85|31.38`;
 const more=other.split('\n').map((line,i)=>{const [country,code,name,x,y,pop]=line.split('|');return {id:'city-'+i,country,region:code?country+'-'+code:null,name,coordinates:[Number(x),Number(y)],population:pop?Number(pop):null,censusYear:pop?1930:null,seat:false}});
 export const cities=Object.freeze(Object.fromEntries([...Object.values(regions).map(r=>({id:'seat-'+r.id,country:r.country,region:r.id,name:r.seat,coordinates:r.coordinates,population:null,censusYear:null,seat:true})),...more].map(c=>[c.id,Object.freeze(c)])));
 export const regionsFor=id=>Object.values(regions).filter(r=>r.country===id);

@@ -167,7 +167,32 @@ JPN|KM|Кумамото|Кумамото|130.71|32.8|1387000|Префектур�
 JPN|OI|Оита|Оита|131.61|33.24|980000|Префектура
 JPN|MZ|Миядзаки|Миядзаки|131.42|31.91|824000|Префектура
 JPN|KS|Кагосима|Кагосима|130.56|31.6|1591000|Префектура
-JPN|ON|Окинава|Наха|127.68|26.21|592000|Префектура`;
+JPN|ON|Окинава|Наха|127.68|26.21|592000|Префектура
+SWE|STC|Город Стокгольм|Стокгольм|18.07|59.33||Столичный округ
+SWE|ST|Стокгольмский лен|Стокгольм|18.06|59.34||Лен
+SWE|UP|Уппсальский лен|Уппсала|17.64|59.86||Лен
+SWE|SD|Сёдерманландский лен|Нючёпинг|17.01|58.75||Лен
+SWE|OG|Эстергётландский лен|Линчёпинг|15.62|58.41||Лен
+SWE|JK|Йёнчёпингский лен|Йёнчёпинг|14.16|57.78||Лен
+SWE|KR|Крунубергский лен|Векшё|14.81|56.88||Лен
+SWE|KA|Кальмарский лен|Кальмар|16.36|56.66||Лен
+SWE|GT|Готландский лен|Висбю|18.3|57.64||Лен
+SWE|BL|Блекингский лен|Карлскруна|15.59|56.16||Лен
+SWE|KS|Кристианстадский лен|Кристианстад|14.16|56.03||Лен
+SWE|MH|Мальмёхусский лен|Мальмё|13|55.6||Лен
+SWE|HA|Халландский лен|Хальмстад|12.86|56.67||Лен
+SWE|GB|Гётеборгский и Бохусский лен|Гётеборг|11.97|57.71||Лен
+SWE|AL|Эльвсборгский лен|Венерсборг|12.32|58.38||Лен
+SWE|SK|Скараборгский лен|Мариестад|13.82|58.71||Лен
+SWE|VR|Вермландский лен|Карлстад|13.5|59.38||Лен
+SWE|OR|Эребруский лен|Эребру|15.21|59.27||Лен
+SWE|VM|Вестманландский лен|Вестерос|16.55|59.61||Лен
+SWE|KP|Коппарбергский лен|Фалун|15.63|60.61||Лен
+SWE|GV|Евлеборгский лен|Евле|17.14|60.67||Лен
+SWE|VN|Вестерноррландский лен|Хернёсанд|17.94|62.63||Лен
+SWE|JM|Емтландский лен|Эстерсунд|14.64|63.18||Лен
+SWE|VB|Вестерботтенский лен|Умео|20.26|63.83||Лен
+SWE|NB|Норрботтенский лен|Лулео|22.15|65.58||Лен`;
 export const regions=Object.freeze(Object.fromEntries(raw.split('\n').map(line=>{const [country,code,name,seat,x,y,pop,type,parent]=line.split('|');const id=country+'-'+code;return [id,Object.freeze({id,country,name,seat,coordinates:[Number(x),Number(y)],population:pop?Number(pop):null,censusYear:pop?censusSources[country]?.year:null,type:type||defaultTypes[country],parent:parent||null})]})));
 const other=`USA|NY|Нью-Йорк|-74.01|40.71|6930446
 USA|IL|Чикаго|-87.63|41.88|3376438
@@ -267,7 +292,15 @@ JPN|HR|Курэ|132.57|34.25
 JPN|NS|Сасебо|129.72|33.18
 JPN|FK|Модзи|130.95|33.90
 JPN|ON|Сюри|127.72|26.22
-JPN|KS|Каноя|130.85|31.38`;
+JPN|KS|Каноя|130.85|31.38
+SWE|MH|Лунд|13.19|55.70
+SWE|MH|Хельсингборг|12.69|56.05
+SWE|OG|Норрчёпинг|16.19|58.59
+SWE|VN|Сундсвалль|17.31|62.39
+SWE|AL|Бурос|12.94|57.72
+SWE|ST|Сёдертелье|17.63|59.20
+SWE|NB|Кируна|20.23|67.86
+SWE|VB|Шеллефтео|20.95|64.75`;
 const more=other.split('\n').map((line,i)=>{const [country,code,name,x,y,pop]=line.split('|');return {id:'city-'+i,country,region:code?country+'-'+code:null,name,coordinates:[Number(x),Number(y)],population:pop?Number(pop):null,censusYear:pop?1930:null,seat:false}});
 export const cities=Object.freeze(Object.fromEntries([...Object.values(regions).map(r=>({id:'seat-'+r.id,country:r.country,region:r.id,name:r.seat,coordinates:r.coordinates,population:null,censusYear:null,seat:true})),...more].map(c=>[c.id,Object.freeze(c)])));
 export const regionsFor=id=>Object.values(regions).filter(r=>r.country===id);

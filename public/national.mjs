@@ -20,7 +20,7 @@ export function advanceNational(s,countries){for(const [id,n] of Object.entries(
 }return s}
 export function nationalAlerts(s,id){const n=s.nations[id];if(!n)return [];const out=[];const add=(key,title,detail,tab,urgent=false)=>out.push({key,title,detail,tab,urgent});for(const [k,d] of Object.entries(n.scenario?.decisions||{}))if(d.status==='pending')add('decision:'+k,decisions[k]?.name||'Новое решение','Осталось '+Math.max(0,d.expires-s.day)+' дн.','scenarios',true);
  for(const p of s.diplomacy?.proposals||[])if(p.to===id&&p.status==='pending')add('proposal:'+p.id,'Дипломатическое предложение',p.from+' · '+treatyTypes[p.kind],'diplomacy',true);
- if(n.government?.caretaker)add('cabinet','Временное правительство','Требуется парламентское большинство.','politics',true);
+ for(const g of s.diplomacy?.international?.groups||[])if(g.status==='forming'&&g.invited.includes(id))add('initiative:'+g.id,'Международное приглашение','До окончания переговоров '+Math.max(0,g.deadline-s.day)+' дн.','league',true);for(const m of s.diplomacy?.international?.mediation||[])if(m.status==='pending'&&[m.to,m.mediator].includes(id)&&!m.consents.includes(id))add('mediation:'+m.id,'Запрос гражданского посредничества','Требуется ответ','league',true);if(n.government?.caretaker)add('cabinet','Временное правительство','Требуется парламентское большинство.','politics',true);
  if(n.economy.shortage>=25)add('shortage','Дефицит гражданских товаров',n.economy.shortage.toFixed(1)+'%','trade',true);
  if(n.economy.debt>n.economy.scale*100)add('debt','Бюджетный кризис','Проверьте государственные финансы.','economy',true);
  if(n.politics&&n.politics.next-s.day<=30)add('election','Приближаются выборы','Через '+Math.max(0,n.politics.next-s.day)+' дн.','elections');

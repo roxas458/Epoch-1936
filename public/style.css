@@ -61,3 +61,5 @@ header{height:62px;background:#182327;border-bottom:1px solid #ab8d56}.brand{let
 .gov-card .bar{margin:5px 0 10px}.gov-office button+button{background:#24373e;border-color:#63736e}.political-view .gov-card select{min-height:36px}.political-view .gov-card small{line-height:1.45}
 
 .finance-card .eco-stat{gap:8px;align-items:center}.finance-card .eco-stat b{text-align:right;font-variant-numeric:tabular-nums}.finance-bar{height:13px;border-radius:4px;display:flex;overflow:hidden;background:#142126;margin:9px 0}.finance-bar span{height:100%;flex-shrink:0}.finance-card input[type=number]{max-width:100px}.finance-card .cabinet-party{min-width:0}.finance-card .party-dot{flex:none}.finance-card .trend-chart{margin-top:8px}
+
+.intl-card{border-left:3px solid #769f9c!important}.intl-card select{min-height:36px}.intl-card small{line-height:1.45}.intl-card button{min-height:34px}

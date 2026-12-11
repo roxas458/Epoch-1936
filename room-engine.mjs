@@ -18,7 +18,7 @@ export class RoomEngine {
  resume(r,b){if(!this.authorized(r,b.key,b.host))throw Error('Ключ сессии недействителен');this.touch(r);const p=r.players.get(b.key);return {id:p?.id||null,spectator:!!p&&!p.id,...this.view(r)}}
  leave(r,b){if(!r.players.has(b.key))throw Error('Ключ сессии недействителен');if(r.phase==='running'&&r.players.get(b.key).id)throw Error('Для восстановления оставьте место закреплённым');r.players.delete(b.key);this.changed(r);return this.view(r)}
  controlled(r){return [...r.players.values()].flatMap(p=>p.id?[p.id]:[])}
- act(r,b){const a=b.action,p=r.players.get(b.key);if(!a||typeof a!=='object')throw Error('Неверное действие');
+ act(r,b){const a=b.action,p=r.players.get(b.key);if(!a||typeof a!=='object'||Array.isArray(a))throw Error('Неверное действие');
  if(a.type==='startLobby'){this.requireHost(r,b.host);if(r.phase!=='lobby'||!this.controlled(r).length||[...r.players.values()].some(x=>x.id&&!x.ready))throw Error('Все игроки должны быть готовы');r.phase='running';setSpeed(r.clock,1,this.now());this.changed(r);return this.view(r)}
  if(a.type==='setClock'&&b.host===r.host){if(r.phase!=='running')throw Error('Партия ещё не началась');if(![0,1,2,3,4,5].includes(a.speed))throw Error('Недопустимая скорость');if(r.fault&&a.speed!==0)throw Error('Комната остановлена из-за ошибки симуляции');this.tickRoom(r,this.now());if(r.fault&&a.speed!==0)throw Error('Комната остановлена');setSpeed(r.clock,a.speed,this.now());this.changed(r);return this.view(r)}
  if(!p)throw Error('Сначала войдите в комнату');
@@ -28,7 +28,7 @@ export class RoomEngine {
  if(a.type==='chooseCountry'){if(r.phase!=='lobby'||!Object.hasOwn(countries,a.id)||[...r.players.values()].some(x=>x!==p&&x.id===a.id))throw Error('Страна недоступна');p.id=a.id;p.ready=false;this.changed(r);return this.view(r)}
  if(r.phase!=='running')throw Error('Партия ещё не началась');if(r.fault)throw Error('Комната остановлена из-за ошибки симуляции');
  if(a.type==='setClock'||a.type==='tick')this.requireHost(r,b.host);
- if(a.type==='setClock'){this.tickRoom(r,this.now());setSpeed(r.clock,a.speed,this.now())}else apply(r.state,p.id,a,this.controlled(r));this.changed(r);return this.view(r)}
+ if(a.type==='setClock'){this.tickRoom(r,this.now());setSpeed(r.clock,a.speed,this.now())}else {const next=structuredClone(r.state);apply(next,p.id,a,this.controlled(r));r.state=next}this.changed(r);return this.view(r)}
  tickRoom(r,now){if(r.phase!=='running')return;const days=clockStep(r.clock,now);if(days){advanceDays(r.state,days,this.controlled(r));r.revision++}}
  tick(){const now=this.now();for(const [code,r] of this.rooms){if(now-r.lastActive>6*3600000){this.rooms.delete(code);continue}try{this.tickRoom(r,now)}catch(e){setSpeed(r.clock,0,now);r.fault='Ошибка симуляции. Партия остановлена.';this.changed(r);console.error('Room tick failed',code,e.message)}}}
  checkpoint(){return {version:1,rooms:[...this.rooms].map(([code,r])=>({code,...r,players:[...r.players]}))}}

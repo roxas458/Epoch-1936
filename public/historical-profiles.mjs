@@ -114,8 +114,8 @@ export const historicalProfiles=Object.freeze({
 });
 export const historicalPortraits=Object.freeze({
   "Франклин Д. Рузвельт": {
-    "file": "Franklin Delano Roosevelt in 1933.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Franklin_Delano_Roosevelt_in_1933.jpg",
+    "file": "Franklin Delano Roosevelt, Portrait 1933.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Franklin_Delano_Roosevelt%2C_Portrait_1933.jpg",
     "year": 1933,
     "credit": "Library of Congress; public domain"
   }

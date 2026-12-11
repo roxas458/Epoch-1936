@@ -132,3 +132,10 @@ Historical archive separate from gameplay politics, new referenced records for U
 - Historical party rosters do not imply seat distributions or cabinet membership.
 - Fix header stacking order: navigation no longer overlays the File menu.
 - Version label updated and regression checks extended.
+
+
+### 1.0.0 RC4.3 — Global Historical Portraits & Political Personalities
+
+- 19 biographical records across 8 countries; 17 archived portrait references, with original source and date where known.
+- Reusable government and archive cards, age calculation, aliases, initials fallback and source links. External photos are loaded lazily; no AI-generated substitutes.
+- Historical succession events for Latvia and Egypt, including migration of older campaigns; not a full alternative-history succession engine.

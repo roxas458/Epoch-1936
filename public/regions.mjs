@@ -190,7 +190,27 @@ ZAF||Йоханнесбург|28.05|-26.20
 ZAF||Кейптаун|18.42|-33.93
 EGY||Александрия|29.92|31.20
 MEX||Гвадалахара|-103.35|20.67
-NZL||Окленд|174.76|-36.85`;
+NZL||Окленд|174.76|-36.85
+USA|MA|Вустер|-71.80|42.26
+USA|NY|Рочестер|-77.61|43.16
+USA|OH|Цинциннати|-84.51|39.10
+USA|OH|Толидо|-83.54|41.65
+USA|CO|Колорадо-Спрингс|-104.82|38.83
+USA|TX|Даллас|-96.80|32.78
+USA|TX|Сан-Антонио|-98.49|29.42
+USA|CA|Сан-Диего|-117.16|32.72
+USA|OR|Портленд|-122.68|45.52
+USA|WA|Такома|-122.44|47.25
+CAN|ON|Гамильтон|-79.87|43.26
+CAN|ON|Лондон|-81.25|42.98
+CAN|QC|Труа-Ривьер|-72.55|46.34
+CAN|AB|Летбридж|-112.84|49.69
+AUS|NSW|Вуллонгонг|150.89|-34.43
+AUS|VIC|Балларат|143.85|-37.56
+AUS|TAS|Лонсестон|147.14|-41.44
+FRA|GIR|Либурн|-0.24|44.92
+FRA|NOR|Рубе|3.17|50.69
+FRA|RHO|Вийёрбан|4.88|45.77`;
 const more=other.split('\n').map((line,i)=>{const [country,code,name,x,y,pop]=line.split('|');return {id:'city-'+i,country,region:code?country+'-'+code:null,name,coordinates:[Number(x),Number(y)],population:pop?Number(pop):null,censusYear:pop?1930:null,seat:false}});
 export const cities=Object.freeze(Object.fromEntries([...Object.values(regions).map(r=>({id:'seat-'+r.id,country:r.country,region:r.id,name:r.seat,coordinates:r.coordinates,population:null,censusYear:null,seat:true})),...more].map(c=>[c.id,Object.freeze(c)])));
 export const regionsFor=id=>Object.values(regions).filter(r=>r.country===id);

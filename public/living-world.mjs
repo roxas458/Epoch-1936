@@ -10,14 +10,16 @@ export const historicalEvents=Object.freeze([
  {id:'bbc',date:'1936-11-02',country:'GBR',title:'Начало регулярного телевещания BBC',body:'В Лондоне началось регулярное телевизионное вещание BBC. Событие информационное.',source:'https://downloads.bbc.co.uk/historyofthebbc/1930s.pdf'},
  {id:'abdication',date:'1936-12-11',country:'GBR',title:'Новый монарх Великобритании',body:'Отречение Эдуарда VIII вступило в силу, на престол взошёл Георг VI.',head:'Георг VI',source:'https://www.royal.uk/edward-viii?page=1'},
  {id:'coronation-1937',date:'1937-05-12',country:'GBR',title:'Коронация Георга VI',body:'Историческая коронация Георга VI и королевы Елизаветы в Вестминстерском аббатстве.',source:'https://www.royal.uk/royal-archives-coronation'},
- {id:'golden-gate-1937',date:'1937-05-27',country:'USA',title:'Открытие моста Золотые Ворота',body:'Мост открылся для пешеходов. Справочное событие, не автоматическое строительство.',source:'https://www.goldengate.org/bridge/history-research/moments-events/key-dates/'}
+ {id:'golden-gate-1937',date:'1937-05-27',country:'USA',title:'Открытие моста Золотые Ворота',body:'Мост открылся для пешеходов. Справочное событие, не автоматическое строительство.',source:'https://www.goldengate.org/bridge/history-research/moments-events/key-dates/'},
+ {id:'paris-expo-1937',date:'1937-05-25',country:'FRA',title:'Парижская международная выставка',body:'Выставка искусства и техники открылась для посетителей. Справочное историческое событие.',source:'https://usercenter.bie-paris.org/site/en/1937-paris'},
+ {id:'new-york-expo-1939',date:'1939-04-30',country:'USA',title:'Всемирная выставка в Нью-Йорке',body:'Открылась выставка, посвящённая будущему и гражданскому развитию. Справочное историческое событие.',source:'https://www.archives.nyc/blog/2022/4/22/the-world-of-tomorrow-1939-new-york-worlds-fair'}
 ]);
 export const newLiving=()=>({revision:0,nextId:1,news:[],seen:{},aiEnabled:true});
 export function migrateLiving(s){if(!s.living){s.living=newLiving();for(const event of historicalEvents){if(toDay(event.date)<=s.day){s.living.seen[event.id]=true;if(event.head&&s.nations[event.country]){const n=s.nations[event.country];n.living??={};n.living.head=event.head}}}}for(const n of Object.values(s.nations)){n.living??={};n.living.crises??={};n.living.aiActions??=0;n.living.lastActions??=[]}return s}
-function publish(s,{country,title,body,kind='simulation',source=null}){const l=s.living;l.news.unshift({id:l.nextId++,day:s.day,country,title,body,kind,source});l.news=l.news.slice(0,100);l.revision++;s.log.unshift(dayLabel(s.day)+' · '+country+': '+title);s.log=s.log.slice(0,35)}
+export function publish(s,{country,title,body,kind='simulation',source=null}){const l=s.living;l.news.unshift({id:l.nextId++,day:s.day,country,title,body,kind,source});l.news=l.news.slice(0,100);l.revision++;s.log.unshift(dayLabel(s.day)+' · '+country+': '+title);s.log=s.log.slice(0,35)}
 const hash=id=>[...id].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,0);
 const money=x=>Math.round(x*100)/100;
-function record(s,id,label){const a=s.nations[id].living;a.aiActions++;a.lastActions.unshift({day:s.day,text:label});a.lastActions=a.lastActions.slice(0,8)}
+function record(s,id,label){const a=s.nations[id].living;a.aiActions++;a.lastActions.unshift({day:s.day,text:label});a.lastActions=a.lastActions.slice(0,8);s.living.revision++}
 function economyAI(s,id,n){const e=n.economy;if(!e)return;const cost=Math.max(5,Math.round(e.scale*12));const reserve=Math.max(12,e.scale*30);
 const tax=e.debt>e.scale*50||e.net<-.5*e.scale?Math.min(35,n.tax+2):e.welfare<35&&n.budget>reserve*2?Math.max(15,n.tax-1):n.tax;if(tax!==n.tax){legacyTax(n,tax);record(s,id,'Налоговая ставка: '+tax+'%')}
 const desired=e.shortage>10?{education:15,health:20,infrastructure:35,administration:30}:e.welfare<45?{education:25,health:25,infrastructure:20,administration:30}:{education:20,health:20,infrastructure:25,administration:35};

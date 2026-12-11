@@ -1,3 +1,4 @@
+import {migrateFinance,fiscalBreakdown,updateFinanceDay} from './finance.mjs';
 // Fictional balance parameters, not archival GDP or population statistics.
 export const goods=Object.freeze({food:{name:'Продовольствие',base:0.12},consumer:{name:'Потребительские товары',base:0.22},materials:{name:'Строительные материалы',base:0.18}});
 export const sectors=Object.freeze({agriculture:'Сельское хозяйство',industry:'Гражданская промышленность',services:'Услуги'});
@@ -15,7 +16,7 @@ export function initialBudget(id){return Math.max(30,Math.round(100*profile(id).
 export function migrateEconomy(state){state.market??=initMarket();state.economyVersion=1;for(const [id,n] of Object.entries(state.nations))n.economy??=newEconomy(id);return state}
 function dailyProduction(e){const a=e.capacity;return {food:a.agriculture*.12,consumer:a.industry*.09+a.services*.025,materials:a.industry*.07}}
 function dailyNeeds(e){return {food:e.scale*3.5,consumer:e.scale*2.5,materials:e.scale*1.6}}
-export function advanceEconomy(state,days){migrateEconomy(state);
+export function advanceEconomy(state,days){migrateEconomy(state);migrateFinance(state);
  for(let d=0;d<days;d++){
  const pressure={food:0,consumer:0,materials:0},volume={food:0,consumer:0,materials:0};
  for(const [id,n] of Object.entries(state.nations)){
@@ -23,14 +24,13 @@ export function advanceEconomy(state,days){migrateEconomy(state);
  for(const k of Object.keys(goods)){const price=state.market[k],desired=e.trade[k];let supply=e.stock[k]+prod[k];const sold=desired<0?Math.min(-desired,Math.max(0,supply-need[k])):0;const bought=desired>0?Math.min(desired,Math.max(0,n.budget+tradeBalance)/price):0;tradeBalance+=(sold-bought)*price;supply+=bought-sold;pressure[k]+=bought-sold;volume[k]+=bought+sold;shortage+=Math.max(0,need[k]-supply)/Math.max(need[k],.01);e.stock[k]=round(clamp(supply-need[k],0,1000*e.scale))}
  const a=e.allocations,capacity=Object.values(e.capacity).reduce((x,y)=>x+y,0);
  e.output=round(capacity*(1-e.unemployment/100)*(1-.12*shortage));
- e.revenue=round(e.output*n.tax/100*.1);
- e.expenses=round(e.scale*.5+e.output*.006+(a.education+a.health+a.infrastructure)*e.scale*.006+e.debt*.0001);
+ const fiscal=fiscalBreakdown(n);n.finance.revenues=fiscal.revenues;n.finance.expenses=fiscal.expenses;e.revenue=fiscal.revenue;e.expenses=fiscal.expense;
  e.tradeBalance=round(tradeBalance);e.net=round(e.revenue-e.expenses+tradeBalance);e.shortage=round(shortage/3*100);
  let cash=n.budget+e.net;if(cash<0){e.debt=round(Math.min(1e9,e.debt-cash));cash=0}n.budget=round(clamp(cash,0,999999));
  const jobs=(a.infrastructure-20)*.002+capacity/(100*e.scale)*.012-.012-shortage*.04;
- e.unemployment=round(clamp(e.unemployment-jobs,2,45));e.welfare=round(clamp(e.welfare+((a.education+a.health)-30)*.003-shortage*.08+(n.laws.includes('health')?.01:0),0,100));e.prices=Math.round(1e6*clamp(e.prices+(shortage*.0007)-.00005,.5,5))/1e6;n.stability=round(clamp(n.stability+(20-n.tax)*.001+(e.welfare-50)*.0003-shortage*.02,0,100));
+ e.unemployment=round(clamp(e.unemployment-jobs,2,45));e.welfare=round(clamp(e.welfare+((a.education+a.health)-30)*.003-shortage*.08+(n.laws.includes('health')?.01:0)+n.finance.pension*.003,0,100));e.prices=Math.round(1e6*clamp(e.prices+(shortage*.0007)-.00005,.5,5))/1e6;n.stability=round(clamp(n.stability+(20-n.tax)*.001+(e.welfare-50)*.0003-shortage*.02,0,100));
  if(e.population!==null)e.population=Math.min(2e9,e.population*(1+clamp(.00002+(e.welfare-50)*.0000002-shortage*.000005,-.00002,.00005)));
- if((state.day+d+1)%30===0){e.history.push({day:state.day+d+1,output:e.output,budget:n.budget,unemployment:e.unemployment,welfare:e.welfare});if(e.history.length>36)e.history.shift()}
+ updateFinanceDay(n,state.day+d+1);if((state.day+d+1)%30===0){e.history.push({day:state.day+d+1,output:e.output,budget:n.budget,unemployment:e.unemployment,welfare:e.welfare});if(e.history.length>36)e.history.shift()}
  }
  for(const [k,g] of Object.entries(goods)){const p=state.market[k];state.market[k]=Math.round(1e6*clamp(p*(1+clamp(pressure[k]/Math.max(100,volume[k])*.012,-.02,.02))+(g.base-p)*.002,g.base*.3,g.base*4))/1e6}
  }return state

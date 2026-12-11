@@ -1,3 +1,4 @@
+import {legacyTax} from './finance.mjs';
 import {goods,economicAction} from './economy.mjs';
 import {governmentState,govern,majority,coalitionSeats} from './government.mjs';
 import {effectiveProfile,toDay,dayLabel} from './politics.mjs';
@@ -18,7 +19,7 @@ const hash=id=>[...id].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,0);
 const money=x=>Math.round(x*100)/100;
 function record(s,id,label){const a=s.nations[id].living;a.aiActions++;a.lastActions.unshift({day:s.day,text:label});a.lastActions=a.lastActions.slice(0,8)}
 function economyAI(s,id,n){const e=n.economy;if(!e)return;const cost=Math.max(5,Math.round(e.scale*12));const reserve=Math.max(12,e.scale*30);
-const tax=e.debt>e.scale*50||e.net<-.5*e.scale?Math.min(35,n.tax+2):e.welfare<35&&n.budget>reserve*2?Math.max(15,n.tax-1):n.tax;if(tax!==n.tax){n.tax=tax;record(s,id,'Налоговая ставка: '+tax+'%')}
+const tax=e.debt>e.scale*50||e.net<-.5*e.scale?Math.min(35,n.tax+2):e.welfare<35&&n.budget>reserve*2?Math.max(15,n.tax-1):n.tax;if(tax!==n.tax){legacyTax(n,tax);record(s,id,'Налоговая ставка: '+tax+'%')}
 const desired=e.shortage>10?{education:15,health:20,infrastructure:35,administration:30}:e.welfare<45?{education:25,health:25,infrastructure:20,administration:30}:{education:20,health:20,infrastructure:25,administration:35};
 if(Object.keys(desired).some(k=>desired[k]!==e.allocations[k]))economicAction(s,id,{type:'spending',allocations:desired},t=>record(s,id,t));
 const needs={food:e.scale*3.5,consumer:e.scale*2.5,materials:e.scale*1.6};

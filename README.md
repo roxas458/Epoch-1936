@@ -139,3 +139,10 @@ Historical archive separate from gameplay politics, new referenced records for U
 - 19 biographical records across 8 countries; 17 archived portrait references, with original source and date where known.
 - Reusable government and archive cards, age calculation, aliases, initials fallback and source links. External photos are loaded lazily; no AI-generated substitutes.
 - Historical succession events for Latvia and Egypt, including migration of older campaigns; not a full alternative-history succession engine.
+
+
+### 1.0.0 RC4.4 — Dynamic Governments & Historical Succession
+
+- Four historical succession entries and four biographical records. Historical premier changes cannot overwrite alternative cabinets.
+- Alternative parliamentary appointments track formation date, supporting group, portfolio and reshuffles; no invented names. Legislative elections do not replace presidential executives.
+- Older saves migrate calendar version 4. Fixed RC4.3 archive syntax and added all-module syntax checks.

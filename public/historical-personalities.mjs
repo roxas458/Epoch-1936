@@ -1,5 +1,9 @@
 // Archival biographical data; office dates refer to the specific listed office, not a forecast.
 export const personalities=Object.freeze([
+{"name":"Альбер Сарро","country":"FRA","born":"1872-07-28","from":"1936-01-24","to":"1936-06-04","office":"Председатель Совета министров","party":"Радикально-социалистическая партия","bio":"Возглавлял французское правительство в 1936 году между кабинетами Лаваля и Блюма.","source":"https://fr.wikipedia.org/wiki/Gouvernement_Sarraut_II","portrait":null,"aliases":[]},
+{"name":"Леон Блюм","country":"FRA","born":"1872-04-09","from":"1936-06-04","to":"1937-06-21","office":"Председатель Совета министров","party":"СФИО","bio":"Возглавил правительство Народного фронта в июне 1936 года.","source":"https://www.elysee.fr/en/albert-lebrun","portrait":null,"aliases":[]},
+{"name":"Невилл Чемберлен","country":"GBR","born":"1869-03-18","from":"1937-05-28","to":"1940-05-10","office":"Премьер-министр","party":"Консервативная партия","bio":"В 1936 году канцлер казначейства; в мае 1937 года сменил Болдуина на посту премьера.","source":"https://www.gov.uk/government/history/past-prime-ministers/neville-chamberlain","portrait":null,"aliases":[]},
+{"name":"Кюёсти Каллио","country":"FIN","born":"1873-04-10","from":"1937-03-01","to":"1940-12-19","office":"Президент Финляндии","party":"Аграрный союз","bio":"Бывший премьер-министр; президент Финляндии в 1937–1940 годах.","source":"https://www.presidentti.fi/en/presidency/former-presidents-of-the-republic-of-finland/","portrait":null,"aliases":[]},
   {
     "name": "Франклин Д. Рузвельт",
     "country": "USA",

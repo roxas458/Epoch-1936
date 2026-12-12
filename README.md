@@ -146,3 +146,10 @@ Historical archive separate from gameplay politics, new referenced records for U
 - Four historical succession entries and four biographical records. Historical premier changes cannot overwrite alternative cabinets.
 - Alternative parliamentary appointments track formation date, supporting group, portfolio and reshuffles; no invented names. Legislative elections do not replace presidential executives.
 - Older saves migrate calendar version 4. Fixed RC4.3 archive syntax and added all-module syntax checks.
+
+
+### 1.0.0 RC4.5 — Advanced Electoral & Parliamentary Simulation
+
+- Separate US presidential and Senate election schedules, transition dates and bounded result histories. National support index and proportional Senate turnover are abstractions, not state-level Electoral College or actual Senate classes.
+- Optional cabinet resignation and early lower-house election in Britain and Canada, with a 45-day model campaign, cooldown and cancellation of pending bills. Other systems retain their previous rules.
+- Versioned save-compatible fields, validation, election UI and regression tests.

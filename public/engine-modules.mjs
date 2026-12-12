@@ -13,6 +13,7 @@ import {migrateContent,advanceContent,contentAction} from './content.mjs';
 import {migrateScenario,configureScenario,scenarioAction,advanceScenario} from './scenarios.mjs';
 import {migrateRegions,advanceRegions,regionalAction} from './regional-model.mjs';
 import {migrateLiving,advanceLiving} from './living-world.mjs';
+import {diplomacyInstitutionAction} from './diplomatic-institutions.mjs';
 import {migrateDiplomacy,advanceDiplomacy,diplomacyAction} from './diplomacy.mjs';
 import {migratePolitics,advancePolitics,politicalAction,effectiveProfile} from './politics.mjs';
 import {migrateEconomy,advanceEconomy,economicAction} from './economy.mjs';
@@ -30,7 +31,7 @@ export function buildEngine(){return createKernel([
 {id:'economy',version:2,migrate:s=>migrateEconomy(s),phase:0,tick:s=>advanceEconomy(s,1,true),actions:route('spending developSector tradeOrder repayDebt tradePolicy',noted(economicAction))},
 {id:'calendar',version:1,requires:['economy'],phase:1,tick:s=>{s.day++},actions:{tick:(s,a,ctx)=>{if(![1,7,30].includes(a.days))throw Error('Недопустимый период');ctx.advance(s,a.days,ctx.controlled)}}},
 {id:'politics',version:4,requires:['economy'],migrate:(s,ctx)=>migratePolitics(s,ctx.countries),phase:2,tick:(s,ctx)=>advancePolitics(s,ctx.countries,s.day),actions:{...route('election amendmentPropose amendmentVote amendmentRatify cabinetResign earlyElection',(s,a,{c})=>politicalAction(s,c,a)),...route('coalition confidence portfolio billIntroduce billVote billAssent billVeto billReviewVote billImplement',(s,a,{n,c,note})=>govern(n,c,a,note,s.day,effectiveProfile(c,n))),...route('civilHearing civilInitiative civilPublication',(s,a,{c,n,note})=>civilSocietyAction(s,c,a,effectiveProfile(c,n),note)),...route('civicInquiry civicPetition',(s,a,{n,c,note})=>{const p=effectiveProfile(c,n);return civicAction(s,c,a,p,governmentState(n,p),note)}),law:legacyLaw}},
-{id:'diplomacy',version:1,requires:['economy'],migrate:s=>migrateDiplomacy(s),phase:3,tick:(s,ctx)=>advanceDiplomacy(s,ctx.controlled),actions:{...route('diplomaticCounter diplomaticPropose diplomaticRespond diplomaticCancel treatyTerminate leagueWithdraw conferencePropose conferenceVote',direct(diplomacyAction)),relations:legacyRelations}},
+{id:'diplomacy',version:2,requires:['economy'],migrate:s=>migrateDiplomacy(s),phase:3,tick:(s,ctx)=>advanceDiplomacy(s,ctx.controlled),actions:{...route('diplomaticCounter diplomaticPropose diplomaticRespond diplomaticCancel treatyTerminate leagueWithdraw conferencePropose conferenceVote',direct(diplomacyAction)),...route('missionOpen missionClose consultationOffer consultationRespond consultationWithdraw leagueReport',direct(diplomacyInstitutionAction)),relations:legacyRelations}},
 {id:'living',version:2,requires:['politics','diplomacy'],migrate:s=>migrateLiving(s),phase:4,tick:(s,ctx)=>advanceLiving(s,ctx.countries,ctx.controlled,true),actions:route('mediaDevelop',noted(mediaAction))},
 {id:'regions',version:1,requires:['economy'],migrate:s=>migrateRegions(s),phase:5,tick:(s,ctx)=>advanceRegions(s,ctx.controlled),actions:{...route('regionGrant regionProject regionPolicy regionBudget',direct(regionalAction)),regionalInvestment:legacyRegion}},
 {id:'municipal',version:1,requires:['regions'],phase:6,tick:(s,ctx)=>advanceMunicipal(s,ctx.controlled),actions:route('regionTax municipalProject',direct(municipalAction))},

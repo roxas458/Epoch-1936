@@ -1,3 +1,4 @@
+import {migrateAgriculture,agricultureAction} from './agriculture.mjs';
 import {migrateLogistics,logisticsAction} from './logistics.mjs';
 import {migrateResources,resourceAction} from './resource-economy.mjs';
 // Abstract civilian economy. All coefficients are game units, not engineering recipes.
@@ -26,13 +27,14 @@ const coastal=new Set('USA GBR FRA CAN AUS NZL JPN SWE NOR DNK FIN NLD BEL IRL E
 const round=v=>Math.round(v*10000)/10000, floor=v=>Math.floor(Math.max(0,v)*10000+1e-8)/10000, clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const hash=id=>[...id].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,0);
 export function createIndustry(){return {nextId:1,plants:[],stock:{power:0,fabric:0},infrastructure:{grid:0,rail:0,port:0,aviation:0},construction:null,research:null,tech:[],dailyCost:0,production:{power:0,fabric:0,consumer:0,materials:0},history:[],reports:[]}}
-export function migrateIndustry(s){s.industrial??={revision:0};for(const n of Object.values(s.nations))n.industry??=createIndustry();migrateResources(s);migrateLogistics(s);return s}
+export function migrateIndustry(s){s.industrial??={revision:0};for(const n of Object.values(s.nations))n.industry??=createIndustry();migrateResources(s);migrateLogistics(s);migrateAgriculture(s);return s}
 export function industryCost(n,item){return Math.max(3,Math.round(item.cost*Math.sqrt(n.economy.scale)))}
 export function infrastructureAllowed(id,key){return Object.hasOwn(infrastructure,key)&&(key!=='port'||coastal.has(id))}
 export function canResearch(n,key){return Object.hasOwn(technologies,key)&&!n.industry.research&&!n.industry.tech.includes(key)&&technologies[key].requires.every(v=>n.industry.tech.includes(v))}
 function record(s,n,title){n.industry.history.unshift({day:s.day,title});n.industry.history=n.industry.history.slice(0,20);s.industrial.revision++}
 function charge(n,cost){if(n.budget<cost)throw Error('Недостаточно бюджета');n.budget=round(n.budget-cost)}
 export function industryAction(s,id,a){const n=s.nations[id],x=n.industry;switch(a.type){
+case 'farmSubsidy':case 'landReform':case 'farmTechnology':return agricultureAction(s,id,a);
 case 'logisticsDevelop':return logisticsAction(s,id,a);
 case 'resourceDevelop':case 'chainDevelop':return resourceAction(s,id,a);
 case 'factoryBuild':{if(!Object.hasOwn(factories,a.key)||x.construction||x.plants.length>=12)throw Error('Строительство недоступно');const p=factories[a.key];charge(n,industryCost(n,p));x.construction={type:'factory',key:a.key,start:s.day,end:s.day+p.days};record(s,n,'Строительство: '+p.name);break}

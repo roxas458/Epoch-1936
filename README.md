@@ -175,3 +175,10 @@ Historical archive separate from gameplay politics, new referenced records for U
 - Six countries use 1935 population observations as approximate new-game baselines; old saves remain unchanged. Other economic balance parameters remain modeled.
 - 22 additional historical currency labels from December 1935 exchange reporting. No historical conversion engine.
 - Corrected stale regional migration test count from RC4.7.
+
+
+### 1.0.0 RC4.9 — Historical World Database Completion
+
+- 32 additional government profiles and 10 colonial administration references; 23 currency labels based on the January 1, 1936 US Treasury table. 11 named historical legislative institutions without invented seats.
+- Per-country archival coverage report for every selectable country: government, cabinet, institution, seats, flag, portrait, currency, economy and regional catalogue. Reference status is not a guarantee of verified external assets.
+- Existing simulation balance and regional geometry retained. Missing individual biographies, full cabinet rosters and source-by-source image audits remain open.

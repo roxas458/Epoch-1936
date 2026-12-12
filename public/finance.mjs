@@ -2,9 +2,10 @@ import {additionalCurrencies,historicalCurrencySource} from './historical-econom
 // Fictional macroeconomic model. Currency labels are historical reference only.
 export const taxTypes=Object.freeze({income:'Подоходный налог',business:'Налог на предприятия',consumption:'Налог на потребление'});
 export const pensionLevels=Object.freeze({0:'Без дополнительной программы',1:'Базовая поддержка',2:'Расширенная поддержка',3:'Широкая поддержка'});
-const currencies={...additionalCurrencies,USA:'Доллар США',CAN:'Канадский доллар',GBR:'Фунт стерлингов',FRA:'Французский франк',NLD:'Гульден',CHE:'Швейцарский франк',SWE:'Шведская крона',NOR:'Норвежская крона',DNK:'Датская крона',JPN:'Иена',AUS:'Австралийский фунт',NZL:'Новозеландский фунт',ITA:'Итальянская лира',HKG:'Гонконгский доллар'};
+export const treasuryCurrencies=Object.freeze({"BOL":"Боливиано","BGR":"Болгарский лев","CRI":"Костариканский колон","DOM":"Доллар США (основное средство обращения)","ECU":"Сукре","EGY":"Египетский фунт","EST":"Эстонская крона","GTM":"Кетсаль","HTI":"Гурд","HND":"Лемпира","LVA":"Лат","LTU":"Лит","NIC":"Кордоба","PAN":"Бальбоа","PRY":"Парагвайское песо","IRN":"Иранский риал","PER":"Перуанский соль","PHL":"Филиппинское песо","SLV":"Сальвадорский колон","THA":"Бат (тикаль)","TUR":"Турецкая лира (100 пиастров)","SUN":"Советский рубль и червонец","VEN":"Боливар"});
+const currencies={...treasuryCurrencies,...additionalCurrencies,USA:'Доллар США',CAN:'Канадский доллар',GBR:'Фунт стерлингов',FRA:'Французский франк',NLD:'Гульден',CHE:'Швейцарский франк',SWE:'Шведская крона',NOR:'Норвежская крона',DNK:'Датская крона',JPN:'Иена',AUS:'Австралийский фунт',NZL:'Новозеландский фунт',ITA:'Итальянская лира',HKG:'Гонконгский доллар'};
 export const currencySource='https://fraser.stlouisfed.org/title/rand-mcnally-bankers-directory-105/first-1936-edition-598424/content/fulltext/rmbd_1936first_01_introductorymaterial';
-export function currencyReference(id){return Object.hasOwn(additionalCurrencies,id)?historicalCurrencySource:currencySource}
+export function currencyReference(id){return Object.hasOwn(treasuryCurrencies,id)?"https://fraser.stlouisfed.org/files/docs/publications/rmbd/rmbd_1936first_01_introductorymaterial.pdf#page=61":Object.hasOwn(additionalCurrencies,id)?historicalCurrencySource:currencySource}
 export function currencyName(id){return Object.hasOwn(currencies,id)?currencies[id]:'Историческая валюта не уточнена'}
 const round=x=>Math.round(x*10000)/10000;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));

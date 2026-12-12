@@ -219,3 +219,10 @@ Historical archive separate from gameplay politics, new referenced records for U
 - Finance panels put live simulation first, historical records below; bilateral relation bars in diplomacy. Existing commands, access controls and save format retained.
 - Persistent balanced/low graphics preset; low switches off terrain, texture, hydrography and sea overlays at selection, disables camera fly-to animations and decorative effects. Manual map controls remain available. Physical map mode still shows hydrology by design. No measured FPS gains claimed.
 - Hidden workspace tick refresh uses HUD-only updates until reopened; open biographies retained on same-workspace rerenders. Browser and unit coverage extended.
+
+
+### 1.0.0 RC4.15 — Advanced HUD & Interface Polish
+
+- Eight current model resource indicators in a compact report, with descriptions and differences from the latest earlier monthly report where data exists. No fabricated trend or historic GDP claims.
+- Persistent automatic/compact/wide management window presets, readable typography, diplomatic partner flag and identity, responsive HUD and accessible physical-key shortcuts (disabled in editable controls and dialogs).
+- Corrected RC4.14 legacy settings expectation, kept hidden-workspace refresh deferred until reopening, retained game state and action permissions. New tests cover metrics and shortcut guards.

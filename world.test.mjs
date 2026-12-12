@@ -66,7 +66,7 @@ test('branching decisions, delayed followup and expiry',()=>{const s=initial(),n
 test('old saves migrate without resetting budgets and programs',()=>{const s=initial();delete s.scenario;delete s.nations.FRA.scenario;s.nations.FRA.budget=19;migrateScenario(s);assert.equal(s.nations.FRA.budget,19);assert.equal(s.scenario.id,'classic');assert.deepEqual(s.nations.FRA.scenario.completed,[])});
 
 import {normalizeSettings,chartPoints} from './public/interface.mjs';
-test('interface settings validate values and chart points remain finite',()=>{assert.deepEqual(normalizeSettings({theme:'bad',scale:'bad',sound:true,labels:false}),{theme:'atlas',scale:'normal',sound:true,motion:true,labels:false});assert.deepEqual(chartPoints([]),[]);assert.equal(chartPoints([2,2])[0][1],48);assert.ok(chartPoints([1,3,2]).flat().every(Number.isFinite));});
+test('interface settings validate values and chart points remain finite',()=>{assert.deepEqual(normalizeSettings({theme:'bad',scale:'bad',sound:true,labels:false}),{theme:'atlas',scale:'normal',sound:true,motion:true,labels:false,graphics:'balanced',panel:'auto'});assert.deepEqual(chartPoints([]),[]);assert.equal(chartPoints([2,2])[0][1],48);assert.ok(chartPoints([1,3,2]).flat().every(Number.isFinite));});
 
 import {researchCost,advanceContent} from './public/content.mjs';
 import {migrateWorld} from './public/world.mjs';

@@ -1,3 +1,4 @@
+import {bankingDay,repayPublicDebt} from './banking.mjs';
 import {migrateTrade,beginTrade,importLimit,exportLimit,recordTrade,tradePolicy,tariff} from './global-trade.mjs';
 import {settlement,monetaryDay,monetaryPressure} from './monetary.mjs';
 import {creditFactor,priceChange,macroDay,migrateMacro} from './macro-economy.mjs';
@@ -39,7 +40,7 @@ export function advanceEconomy(state,days,prepared=false){if(!prepared){migrateE
  const jobs=(a.infrastructure-20)*.002+capacity/(100*e.scale)*.012-.012-shortage*.04;
  e.unemployment=round(clamp(e.unemployment-jobs,2,45));e.welfare=round(clamp(e.welfare+((a.education+a.health)-30)*.003-shortage*.08+(n.laws.includes('health')?.01:0)+n.finance.pension*.003,0,100));e.prices=Math.round(1e6*clamp(e.prices+priceChange(n,shortage,goodKeys.reduce((s,k)=>s+(state.market[k]/goods[k].base-1),0)/3)+monetaryPressure(n),.5,5))/1e6;n.stability=round(clamp(n.stability+(20-n.tax)*.001+(e.welfare-50)*.0003-shortage*.02,0,100));
  if(e.population!==null)e.population=Math.min(2e9,e.population*(1+clamp(.00002+(e.welfare-50)*.0000002-shortage*.000005,-.00002,.00005)));
- updateFinanceDay(n,state.day+d+1);macroDay(n,state.day+d+1,anchor);monetaryDay(n,id,state.day+d+1,anchor);if((state.day+d+1)%30===0){e.history.push({day:state.day+d+1,output:e.output,budget:n.budget,unemployment:e.unemployment,welfare:e.welfare,stability:n.stability,net:e.net,debt:e.debt,prices:e.prices});if(e.history.length>36)e.history.shift()}
+ updateFinanceDay(n,state.day+d+1);macroDay(n,state.day+d+1,anchor);bankingDay(n,state.day+d+1);monetaryDay(n,id,state.day+d+1,anchor);if((state.day+d+1)%30===0){e.history.push({day:state.day+d+1,output:e.output,budget:n.budget,unemployment:e.unemployment,welfare:e.welfare,stability:n.stability,net:e.net,debt:e.debt,prices:e.prices});if(e.history.length>36)e.history.shift()}
  }
  for(const [k,g] of goodEntries){const p=state.market[k];state.market[k]=Math.round(1e6*clamp(p*(1+clamp(pressure[k]/Math.max(100,volume[k])*.012+unmet[k]/Math.max(1,needs[k])*.001,-.02,.02))+(g.base-p)*.002,g.base*.3,g.base*4))/1e6}
  }return state
@@ -50,7 +51,7 @@ export function economicAction(state,id,a,note){const n=state.nations[id],e=econ
  case 'spending':{const v=a.allocations;if(!v||typeof v!=='object'||Object.keys(v).length!==4||Object.keys(spending).some(k=>!Object.hasOwn(v,k)||!Number.isInteger(v[k])||v[k]<0||v[k]>100)||Object.keys(spending).reduce((s,k)=>s+v[k],0)!==100)throw Error('Распределение расходов должно составлять 100%');e.allocations=Object.fromEntries(Object.keys(spending).map(k=>[k,v[k]]));note('изменено распределение расходов');break}
  case 'developSector':{if(!Object.hasOwn(sectors,a.sector))throw Error('Неизвестная отрасль');const cost=Math.max(5,Math.round(e.scale*12));if(n.budget<cost||e.capacity[a.sector]>=1000*e.scale)throw Error('Недостаточно средств или достигнут предел');n.budget-=cost;e.capacity[a.sector]=round(Math.min(1000*e.scale,e.capacity[a.sector]+Math.max(.5,e.scale*2)));note('гражданские инвестиции: '+sectors[a.sector]);break}
  case 'tradeOrder':{if(!Object.hasOwn(goods,a.good)||!Number.isFinite(a.quantity)||Math.abs(a.quantity)>Math.max(1,e.scale*5)||Math.abs(Math.round(a.quantity*10)-a.quantity*10)>1e-8)throw Error('Недопустимый торговый заказ');e.trade[a.good]=a.quantity;note('торговый заказ: '+goods[a.good].name);break}
- case 'repayDebt':{if(!Number.isFinite(a.amount)||a.amount<=0||a.amount>n.budget||a.amount>e.debt)throw Error('Недопустимая сумма погашения');n.budget=round(n.budget-a.amount);e.debt=round(e.debt-a.amount);note('погашение государственного долга');break}
+ case 'repayDebt':{if(!Number.isFinite(a.amount)||a.amount<=0||a.amount>n.budget||a.amount>e.debt)throw Error('Недопустимая сумма погашения');repayPublicDebt(n,a.amount);note('погашение государственного долга');break}
  default:throw Error('Неизвестное экономическое действие')
  }n.economy=e;return state
 }

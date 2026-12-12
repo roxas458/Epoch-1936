@@ -253,3 +253,9 @@ Historical archive separate from gameplay politics, new referenced records for U
 
 - Fix RC5.2 server static allowlist; add all new modules. Tariffs (0–100%) affect import demand and affordability; duties are imputed internal transfers, not extra treasury income. Daily shared import/export quotas constrain abstract market and bilateral deals. Existing dynamic three-category global prices remain in use; no fully matched commodity exchange.
 - Daily partner flows, trade dependence indicators, monthly goods balance and reserve-change reconciliation, bounded history. No full balance of payments or bilateral historical matrix. 25 historical country entries and world totals, old-parity gold dollars, from League of Nations, Review of World Trade 1936, pp. 10 and 24. Archive separate from simulation. Legacy save migration preserves existing balances.
+
+### 1.0.0 RC5.4 — Advanced Banking & Financial Markets
+
+- Three model banking segments partition existing deposits, credit and reserves; supervisory policy and bounded refinancing influence liquidity, banking stress and credit supply. No individual bank balance sheets, bank failures or historical institutional calibration.
+- Sovereign bond issues draw from a separate model investor cash pool and increase existing public debt and treasury equally. Fixed coupons are included in fiscal interest, scheduled principal payments consume treasury cash, unpaid principal remains outstanding. General and cabinet debt payments reconcile bond principal. No secondary bond trading.
+- Three civilian sector equity indices and composite, simulated yield, monthly financial history and AI supervision/refinancing. No individual stocks, stock orders or full central-bank ledger. Save migration does not fabricate earlier reports.

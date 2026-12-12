@@ -203,3 +203,11 @@ Historical archive separate from gameplay politics, new referenced records for U
 - Five original deterministic 64x64 RGBA pattern images generated once in the browser, with independent texture and elevation toggles and reduced opacity for data-driven map modes. No external texture art downloads.
 - Natural Earth 1:50m rivers, lakes and modern coastline with 1:110m fallback; named desert/plain/forest polygons when explicitly classified in the geographic-region source (50m, then 10m fallback). Approximate named geographic regions, not complete land-cover mapping or a 1936 reconstruction. Modern coastline is shown only in physical mode. Historical political geometry unchanged.
 - River shadows, lake shorelines, restrained atmosphere, map UI and automated regression tests. Missing geographic source files explicitly degrade to existing flat geometry.
+
+
+### 1.0.0 RC4.13 — Advanced Strategic Map & Province Rendering
+
+- Natural Earth marine polygons (50m, 110m fallback), optional geographic overlay behind historical land, with hover names. These are modern named geographic areas, not military sea provinces or historical maritime jurisdictions.
+- Existing historical US administrative polygons now scale their outline by zoom. Optional dashed Swiss guide lines derived from nearest administrative centers and clipped to the dated country geometry; these are explicitly NOT actual canton borders. No new administrative units or gameplay changes.
+- Four sourced historical passenger railway connections shown as straight schematic city-to-city lines, not track geometry or a complete railway network. Sources in strategic-map.mjs.
+- Collision reduction for country labels at rest, stronger selected borders, city and capital styling, color-coded minimap with selected country and viewport. Retains the 1936 snapshot and existing save schema.

@@ -211,3 +211,11 @@ Historical archive separate from gameplay politics, new referenced records for U
 - Existing historical US administrative polygons now scale their outline by zoom. Optional dashed Swiss guide lines derived from nearest administrative centers and clipped to the dated country geometry; these are explicitly NOT actual canton borders. No new administrative units or gameplay changes.
 - Four sourced historical passenger railway connections shown as straight schematic city-to-city lines, not track geometry or a complete railway network. Sources in strategic-map.mjs.
 - Collision reduction for country labels at rest, stronger selected borders, city and capital styling, color-coded minimap with selected country and viewport. Retains the 1936 snapshot and existing save schema.
+
+
+### 1.0.0 RC4.14 — Complete HOI4-Inspired Interface Overhaul
+
+- Original command-window design for all 15 existing tabs, shared outline symbols, live task briefing and bounded dismissible notifications. Campaign menu restyled; archival personality cards retain sources and missing-data states.
+- Finance panels put live simulation first, historical records below; bilateral relation bars in diplomacy. Existing commands, access controls and save format retained.
+- Persistent balanced/low graphics preset; low switches off terrain, texture, hydrography and sea overlays at selection, disables camera fly-to animations and decorative effects. Manual map controls remain available. Physical map mode still shows hydrology by design. No measured FPS gains claimed.
+- Hidden workspace tick refresh uses HUD-only updates until reopened; open biographies retained on same-workspace rerenders. Browser and unit coverage extended.

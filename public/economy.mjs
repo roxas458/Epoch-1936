@@ -1,3 +1,4 @@
+import {laborDay,laborDemand,laborJobEffect} from './labor.mjs';
 import {corporationsDay,corporateOutputFactor} from './corporations.mjs';
 import {bankingDay,repayPublicDebt} from './banking.mjs';
 import {migrateTrade,beginTrade,importLimit,exportLimit,recordTrade,tradePolicy,tariff} from './global-trade.mjs';
@@ -23,25 +24,25 @@ export function initialBudget(id){return Math.max(30,Math.round(100*profile(id).
 export function migrateEconomy(state){state.market??=initMarket();state.economyVersion=1;for(const [id,n] of Object.entries(state.nations))n.economy??=newEconomy(id);migrateTrade(state);return state}
 const goodKeys=Object.keys(goods),goodEntries=Object.entries(goods);
 export function dailyProduction(e){const a=e.capacity;return {food:a.agriculture*.12,consumer:a.industry*.09+a.services*.025,materials:a.industry*.07}}
-export function dailyNeeds(e){return {food:e.scale*3.5,consumer:e.scale*2.5,materials:e.scale*1.6}}
+export function dailyNeeds(e,n){const factor=laborDemand(n);return {food:e.scale*3.5,consumer:e.scale*2.5*factor,materials:e.scale*1.6}}
 // Base civilian supply forecast excludes agreements and individual factories.
-export function supplyOutlook(e,k){const demand=dailyNeeds(e)[k],production=dailyProduction(e)[k],stock=e.stock[k];return {demand,production,stock,net:production-demand,coverage:demand>0?stock/demand:0}}
-export function suggestedOrder(e,k,budget,reserve,price){const v=supplyOutlook(e,k),limit=Math.floor(Math.max(1,e.scale*5)*10)/10,target=v.demand*12;const desired=v.demand-v.production+(target-v.stock)/30;let qty=0;if(desired>0&&budget>reserve&&price>0)qty=Math.min(desired,limit,(budget-reserve)/(price*30));else if(desired<0&&v.stock>target&&v.net>0)qty=-Math.min(-desired,limit,v.net+(v.stock-target)/30);return Math.sign(qty)*Math.floor(Math.abs(qty)*10+1e-8)/10||0}
+export function supplyOutlook(e,k,n){const demand=dailyNeeds(e,n)[k],production=dailyProduction(e)[k],stock=e.stock[k];return {demand,production,stock,net:production-demand,coverage:demand>0?stock/demand:0}}
+export function suggestedOrder(e,k,budget,reserve,price,n){const v=supplyOutlook(e,k,n),limit=Math.floor(Math.max(1,e.scale*5)*10)/10,target=v.demand*12;const desired=v.demand-v.production+(target-v.stock)/30;let qty=0;if(desired>0&&budget>reserve&&price>0)qty=Math.min(desired,limit,(budget-reserve)/(price*30));else if(desired<0&&v.stock>target&&v.net>0)qty=-Math.min(-desired,limit,v.net+(v.stock-target)/30);return Math.sign(qty)*Math.floor(Math.abs(qty)*10+1e-8)/10||0}
 export function advanceEconomy(state,days,prepared=false){if(!prepared){migrateEconomy(state);migrateFinance(state);migrateIndustry(state);migrateMacro(state)}
  for(let d=0;d<days;d++){
  const pressure={food:0,consumer:0,materials:0},volume={food:0,consumer:0,materials:0},unmet={food:0,consumer:0,materials:0},needs={food:0,consumer:0,materials:0};const anchor=state.nations.USA?.economy.prices||1;
  for(const [id,n] of Object.entries(state.nations)){
- const e=n.economy,prod=dailyProduction(e),need=dailyNeeds(e),extra=industryProduction(n);for(const k of goodKeys)prod[k]+=extra[k];let shortage=0,tradeBalance=0;const m=n.macro;beginTrade(n);m.imports=m.exports=m.bilateralImports=m.bilateralExports=0;
+ const e=n.economy,prod=dailyProduction(e),need=dailyNeeds(e,n),extra=industryProduction(n);for(const k of goodKeys)prod[k]+=extra[k];let shortage=0,tradeBalance=0;const m=n.macro;beginTrade(n);m.imports=m.exports=m.bilateralImports=m.bilateralExports=0;
  for(const k of goodKeys){const price=state.market[k],desired=e.trade[k];let supply=e.stock[k]+prod[k];const sold=desired<0?exportLimit(n,k,Math.min(-desired,Math.max(0,supply-need[k]))):0;const bought=desired>0?importLimit(n,k,desired,n.budget+tradeBalance,price):0;recordTrade(n,k,'export',sold,sold*price);recordTrade(n,k,'import',bought,bought*price);tradeBalance+=(sold-bought)*price;supply+=bought-sold;pressure[k]+=bought-sold;volume[k]+=bought+sold;m.imports+=bought*price;m.exports+=sold*price;unmet[k]+=Math.max(0,need[k]-supply);needs[k]+=need[k];shortage+=Math.max(0,need[k]-supply)/Math.max(need[k],.01);e.stock[k]=round(clamp(supply-need[k],0,1000*e.scale))}
  const a=e.allocations,capacity=Object.values(e.capacity).reduce((x,y)=>x+y,0);
  e.output=round(capacity*(1-e.unemployment/100)*(1-.12*shortage)*creditFactor(n)*corporateOutputFactor(n));m.imports=round(m.imports);m.exports=round(m.exports);
  e.shortage=round(shortage/3*100);corporationsDay(n,state.day+d+1);const fiscal=fiscalBreakdown(n);n.finance.revenues=fiscal.revenues;n.finance.expenses=fiscal.expenses;e.revenue=fiscal.revenue;e.expenses=fiscal.expense;
  settlement(n,tradeBalance);e.tradeBalance=round(tradeBalance);e.net=round(e.revenue-e.expenses+tradeBalance);e.shortage=round(shortage/3*100);
  let cash=n.budget+e.net;if(cash<0){e.debt=round(Math.min(1e9,e.debt-cash));cash=0}n.budget=round(clamp(cash,0,999999));
- const jobs=(a.infrastructure-20)*.002+capacity/(100*e.scale)*.012-.012-shortage*.04;
+ const jobs=(a.infrastructure-20)*.002+capacity/(100*e.scale)*.012-.012-shortage*.04+laborJobEffect(n);
  e.unemployment=round(clamp(e.unemployment-jobs,2,45));e.welfare=round(clamp(e.welfare+((a.education+a.health)-30)*.003-shortage*.08+(n.laws.includes('health')?.01:0)+n.finance.pension*.003,0,100));e.prices=Math.round(1e6*clamp(e.prices+priceChange(n,shortage,goodKeys.reduce((s,k)=>s+(state.market[k]/goods[k].base-1),0)/3)+monetaryPressure(n),.5,5))/1e6;n.stability=round(clamp(n.stability+(20-n.tax)*.001+(e.welfare-50)*.0003-shortage*.02,0,100));
  if(e.population!==null)e.population=Math.min(2e9,e.population*(1+clamp(.00002+(e.welfare-50)*.0000002-shortage*.000005,-.00002,.00005)));
- updateFinanceDay(n,state.day+d+1);macroDay(n,state.day+d+1,anchor);bankingDay(n,state.day+d+1);monetaryDay(n,id,state.day+d+1,anchor);if((state.day+d+1)%30===0){e.history.push({day:state.day+d+1,output:e.output,budget:n.budget,unemployment:e.unemployment,welfare:e.welfare,stability:n.stability,net:e.net,debt:e.debt,prices:e.prices});if(e.history.length>36)e.history.shift()}
+ updateFinanceDay(n,state.day+d+1);laborDay(n,state.day+d+1);macroDay(n,state.day+d+1,anchor);bankingDay(n,state.day+d+1);monetaryDay(n,id,state.day+d+1,anchor);if((state.day+d+1)%30===0){e.history.push({day:state.day+d+1,output:e.output,budget:n.budget,unemployment:e.unemployment,welfare:e.welfare,stability:n.stability,net:e.net,debt:e.debt,prices:e.prices});if(e.history.length>36)e.history.shift()}
  }
  for(const [k,g] of goodEntries){const p=state.market[k];state.market[k]=Math.round(1e6*clamp(p*(1+clamp(pressure[k]/Math.max(100,volume[k])*.012+unmet[k]/Math.max(1,needs[k])*.001,-.02,.02))+(g.base-p)*.002,g.base*.3,g.base*4))/1e6}
  }return state

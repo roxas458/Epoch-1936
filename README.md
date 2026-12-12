@@ -189,3 +189,10 @@ Historical archive separate from gameplay politics, new referenced records for U
 - Original compact metal-style HUD, player flag, live economic metrics, icon-based command bar and map-first campaign start.
 - Left management overlay, right country list, bottom-right interactive minimap using the existing historical geometry, viewport indicator and map controls. No extra map rendering engine or copied commercial assets.
 - Restyled borders, labels, ocean, country colors and responsive layout; retains all game commands and tabs. True elevation terrain and sea-zone polygons are not part of this update.
+
+
+### 1.0.0 RC4.11 — Advanced Terrain & HOI4-Inspired Map Rendering
+
+- Optional GPU hillshade using Mapzen / Tilezen Terrarium elevation tiles (AWS Open Data), with mode-specific strength and source attribution. Real modern elevation reference; not historical terrain reconstruction, 3D meshes, forests or sea provinces. Remote tiles may be blocked or unavailable; flat political geometry is retained. Toggle off to reduce network and GPU work.
+- Original map styling, shadowed borders, selected-country glow, country name size tiers, approximate label anchors for major countries and throttled hover descriptions. CShapes 1936 geometry and all gameplay systems unchanged.
+- Terrain data: https://registry.opendata.aws/terrain-tiles/ ; provider credits: https://github.com/tilezen/joerd/blob/master/docs/attribution.md .

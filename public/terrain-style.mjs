@@ -1,0 +1,7 @@
+// Present-day elevation reference, independent of the historical borders.
+export const terrainAttribution='Mapzen / Tilezen Terrain Tiles · <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener noreferrer">Elevation data credits</a>';
+export const terrainSource=Object.freeze({type:'raster-dem',tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],tileSize:256,encoding:'terrarium',maxzoom:9,attribution:terrainAttribution});
+export const reliefLayer='terrain-relief';
+export function terrainPaint(mode){return {'hillshade-exaggeration':mode==='physical'?.62:['political','regions'].includes(mode)?.36:.18,'hillshade-shadow-color':'#17232d','hillshade-highlight-color':'#f1e4c8','hillshade-accent-color':'#38493f','hillshade-illumination-direction':315,'hillshade-illumination-anchor':'map'}}
+export const countryAnchors=Object.freeze({USA:[-99,39],CAN:[-105,58],SUN:[83,61],BRA:[-53,-10],AUS:[134,-25],CHN:[104,34],IND:[78,23],ARG:[-65,-36],MEX:[-102,24],DEU:[10.3,51.1],FRA:[2.5,46.6],ESP:[-3.8,40.2],ITA:[12.3,43],GBR:[-2.7,54.2],JPN:[138.6,36.4]});
+export function labelPresentation(zoom,major,selected=false){const bucket=zoom<1.6?0:zoom<2.7?1:zoom<4.2?2:zoom<5.7?3:4;return {bucket,visible:selected||major||bucket>=2,font:major?[12,15,19,23,26][bucket]:[9,10,12,15,18][bucket],spacing:major?[.7,1.3,1.7,2.4,2.8][bucket]:.6}}

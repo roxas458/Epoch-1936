@@ -153,3 +153,10 @@ Historical archive separate from gameplay politics, new referenced records for U
 - Separate US presidential and Senate election schedules, transition dates and bounded result histories. National support index and proportional Senate turnover are abstractions, not state-level Electoral College or actual Senate classes.
 - Optional cabinet resignation and early lower-house election in Britain and Canada, with a 45-day model campaign, cooldown and cancellation of pending bills. Other systems retain their previous rules.
 - Versioned save-compatible fields, validation, election UI and regression tests.
+
+
+### 1.0.0 RC4.6 — Global Constitutional & Political Systems
+
+- Seven sourced constitutional institution profiles, with distinct US veto and French reconsideration procedures. US override requires two-thirds of modeled full membership in both chambers; no presidential signature after override; implementation spends game budget once.
+- US amendment ratification uses an explicitly modeled aggregate proxy (36 of 48 states required), not individual state legislatures; France uses separate majority votes and a modeled joint assembly. Other systems retain their existing abstractions.
+- UI, action routing, AI continuation and regression coverage. No new historical power or regime-change simulation beyond the listed civilian procedures.

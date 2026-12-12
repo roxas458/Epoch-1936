@@ -254,6 +254,9 @@ case 'confidence':{if(p.mode!=='parliamentary')throw Error('В президен�
 case 'portfolio':{if(!Object.hasOwn(portfolios,a.portfolio)||!Object.hasOwn(priorities,a.priority)||g.caretaker)throw Error('Недопустимый мандат');g.cabinet[a.portfolio]=a.priority;note('мандат ведомства: '+portfolios[a.portfolio]);break}
 case 'billIntroduce':{if(!Object.hasOwn(bills,a.key)||n.laws.includes(a.key)||g.bills[a.key]||g.caretaker)throw Error('Законопроект недоступен');g.bills[a.key]={stage:'lower',votes:[]};note('внесён законопроект: '+bills[a.key].name);break}
 case 'billVote':{if(!Object.hasOwn(bills,a.key))throw Error('Неизвестный закон');const b=g.bills[a.key];if(!b||!['lower','upper'].includes(b.stage)||g.caretaker)throw Error('Нет голосования');const debate=b.debates?.[b.stage];if(debate&&day<debate.ready)throw Error('Дебаты продолжаются');const ch=b.stage==='lower'?p.lower:p.upper;const v=vote(p,g,ch,a.key,c.id,!!debate);b.votes.push({...v,chamber:ch.name});b.stage=!v.passed?'rejected':b.stage==='lower'&&p.upper?'upper':'assent';note(ch.name+': '+v.yes+' за, '+v.no+' против');break}
+case 'billVeto':{const b=Object.hasOwn(bills,a.key)?g.bills[a.key]:null,rule=constitutionalSystem(c.id);if(!rule?.review||!b||b.stage!=='assent'||b.review||g.caretaker)throw Error('Повторное рассмотрение недоступно');b.review={kind:rule.review,day};b.stage='reviewLower';note(rule.review==='veto'?'Президент вернул закон с возражениями':'Запрошено новое обсуждение обеими палатами');break}
+case 'billReviewVote':{const b=Object.hasOwn(bills,a.key)?g.bills[a.key]:null,rule=constitutionalSystem(c.id);if(!rule?.review||!b||b.review?.kind!==rule.review||!['reviewLower','reviewUpper'].includes(b.stage)||g.caretaker)throw Error('Повторное голосование недоступно');const ch=b.stage==='reviewLower'?p.lower:p.upper;if(!ch)throw Error('Палата отсутствует');const v=vote(p,g,ch,a.key,c.id,true),required=rule.review==='veto'?Math.ceil(sum(ch.groups)*2/3):majority(ch);const passed=v.yes>=required;b.votes.push({...v,required,passed,chamber:ch.name,review:true});b.stage=!passed?'rejected':b.stage==='reviewLower'&&p.upper?'reviewUpper':rule.review==='veto'?'overridePassed':'assent';note(ch.name+': повторное голосование '+v.yes+' / '+required);break}
+case 'billImplement':{const b=Object.hasOwn(bills,a.key)?g.bills[a.key]:null,law=bills[a.key];if(constitutionalSystem(c.id)?.review!=='veto'||!b||b.stage!=='overridePassed'||b.review?.kind!=='veto'||n.laws.includes(a.key)||n.budget<law.cost)throw Error('Исполнение закона недоступно');n.budget-=law.cost;n.stability=Math.min(100,n.stability+law.stability);n.laws.push(a.key);b.stage='enacted';note('Закон после преодоления вето вступил в действие: '+law.name);break}
 case 'billAssent':{if(!Object.hasOwn(bills,a.key))throw Error('Неизвестный закон');const b=g.bills[a.key],law=bills[a.key];if(!b||b.stage!=='assent'||n.laws.includes(a.key)||n.budget<law.cost||g.caretaker)throw Error('Закон не готов к утверждению или не хватает бюджета');n.budget-=law.cost;n.stability=Math.min(100,n.stability+law.stability);n.laws.push(a.key);b.stage='enacted';note('закон вступил в силу: '+law.name);break}
 default:throw Error('Неизвестное действие правительства')}
 n.government=g;return n}
@@ -263,3 +266,60 @@ export function recordCabinet(g,day,title,coalition){g.history??=[];g.history.un
 // Alternative appointments identify offices and supporting groups, not invented people.
 export function appointCabinet(g,p,day){const order=[...g.coalition].filter(i=>p.lower?.groups[i]>0).sort((a,b)=>p.lower.groups[b]-p.lower.groups[a]||a-b);const ministries={};if(!g.caretaker&&order.length){const slots=Object.keys(portfolios);for(let i=0;i<slots.length;i++)ministries[slots[i]]={party:order[i%order.length],day,replacements:0};}g.appointments={formed:day,premierParty:g.caretaker?null:order[0]??null,ministries};}
 export function replaceAppointment(g,p,portfolio,day){g.appointments??={formed:day,premierParty:null,ministries:{}};const old=g.appointments.ministries[portfolio];const party=old?.party??(p.mode==='parliamentary'?g.coalition.find(i=>p.lower?.groups[i]>0)??null:null);g.appointments.ministries[portfolio]={party,day,replacements:(old?.replacements||0)+1};}
+
+export const constitutionalSystems=Object.freeze({
+  "USA": {
+    "type": "Президентская федерация",
+    "head": "Президент возглавляет исполнительную власть, не зависит от доверия Конгресса.",
+    "legislature": "Палата представителей и Сенат; президентское вето преодолевается двумя третями каждой палаты.",
+    "revision": "Статья V: две трети каждой палаты и ратификация тремя четвертями штатов (36 из 48 в 1936 году).",
+    "review": "veto",
+    "amendment": "states",
+    "source": "https://www.archives.gov/founding-docs/constitution-transcript"
+  },
+  "FRA": {
+    "type": "Парламентская республика",
+    "head": "Президент избирается палатами совместно на семь лет; его акты требуют контрасигнатуры министра. Кабинет ответствен перед палатами.",
+    "legislature": "Президент промульгирует закон и может потребовать нового рассмотрения обеими палатами.",
+    "revision": "Статья 8 закона 25 февраля 1875: отдельные решения палат, затем абсолютное большинство совместного Национального собрания; республиканская форма защищена поправкой 1884 года.",
+    "review": "reconsider",
+    "amendment": "joint",
+    "source": "https://www.elysee.fr/la-presidence/les-lois-constitutionnelles-de-1875"
+  },
+  "GBR": {
+    "type": "Парламентская монархия",
+    "head": "Монарх исполняет конституционные функции; кабинет политически зависит от Палаты общин.",
+    "legislature": "Королевская санкция завершает законодательный процесс; акт 1911 ограничивает полномочия Палаты лордов.",
+    "revision": "Нет единой кодифицированной конституции; конституционные изменения могут проводиться законами парламента.",
+    "source": "https://www.parliament.uk/about/how/role/relations-with-other-institutions/parliament-crown/"
+  },
+  "CAN": {
+    "type": "Федеративный парламентский доминион",
+    "head": "Корона представлена генерал-губернатором; кабинет ответствен перед Палатой общин.",
+    "legislature": "Федеральный парламент включает Корону, Сенат и Палату общин.",
+    "revision": "В 1936 году важные изменения акта 1867 года ещё требовали участия британского парламента; современная процедура 1982 года не применяется.",
+    "source": "https://www.justice.gc.ca/eng/csj-sjc/just/05.html"
+  },
+  "CHE": {
+    "type": "Коллегиальная федерация",
+    "head": "Семичленный Федеральный совет осуществляет исполнительную власть; президент избирается на год.",
+    "legislature": "Национальный совет и Совет кантонов; конституция 1874 года предусматривает референдум.",
+    "revision": "Конституционная ревизия требует согласия народа и кантонов. Полная референдумная механика не реализована.",
+    "source": "https://www.bar.admin.ch/en/the-swiss-state-and-its-citizens-after-1848"
+  },
+  "SUN": {
+    "type": "Советская однопартийная федерация",
+    "head": "На 1 января действует Конституция 1924 года; ЦИК и СНК выполняют различные государственные функции.",
+    "legislature": "Съезд Советов и ЦИК, без свободной многопартийной конкуренции.",
+    "revision": "Конституция 1936 года относится к декабрю, а не к старту. Свободный парламентский процесс в игре отключён.",
+    "source": "https://en.wikipedia.org/wiki/1924_Constitution_of_the_Soviet_Union"
+  },
+  "JPN": {
+    "type": "Императорская конституционная монархия",
+    "head": "По конституции Мэйдзи полномочия императора и министров отличаются от западной парламентской модели.",
+    "legislature": "Имперский парламент состоял из Палаты представителей и Палаты пэров.",
+    "revision": "Конституция 1889 года; послевоенная конституция не применяется. Специальные процедуры пока справочные.",
+    "source": "https://www.ndl.go.jp/constitution/e/etc/c02.html"
+  }
+});
+export function constitutionalSystem(id){return Object.hasOwn(constitutionalSystems,id)?constitutionalSystems[id]:null}

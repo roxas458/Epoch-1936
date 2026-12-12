@@ -1,3 +1,4 @@
+import {educationSkillBonus} from './education-culture.mjs';
 // RC5.6: representative civilian labor and household indicators, not historical wage surveys.
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),round=v=>Math.round(v*10000)/10000||0;
 export const occupations=Object.freeze({agriculture:'Сельское хозяйство',industry:'Промышленность',services:'Услуги'});
@@ -15,7 +16,7 @@ export function laborDemand(n){return n?.labor?.demand??1}
 export function laborJobEffect(n){const l=n.labor;if(!l)return 0;return clamp((l.skill-45)*.0004+(l.policy==='placement'?.025:l.policy==='training'?.008:0)-(l.unionPolicy==='collective'?.004:0),-.025,.05)}
 export function laborAction(s,id,a,note=()=>{}){const l=s.nations[id].labor;if(a.type==='laborPolicy'){if(!Object.hasOwn(laborPolicies,a.policy)||a.policy===l.policy||l.lastPolicy!==null&&s.day-l.lastPolicy<30)throw Error('Политика труда недоступна; пересмотр через 30 дней');l.policy=a.policy;l.lastPolicy=s.day}else if(a.type==='unionPolicy'){if(!Object.hasOwn(unionPolicies,a.policy)||a.policy===l.unionPolicy||l.lastUnion!==null&&s.day-l.lastUnion<30)throw Error('Политика переговоров недоступна; пересмотр через 30 дней');l.unionPolicy=a.policy;l.lastUnion=s.day}else throw Error('Неизвестная политика труда');note('изменена гражданская политика рынка труда');return s}
 export function laborDay(n,day){const l=n.labor;if(!l)return;const e=n.economy,f=n.finance,m=n.macro,output=clamp(e.output/Math.max(.01,m.baseOutput),.15,4);
-const targetSkill=clamp(f.literacy*.65+(n.content?.education??40)*.35+(l.policy==='training'?15:0),0,100);l.skill=round(clamp(l.skill+(targetSkill-l.skill)*.008,0,100));
+const targetSkill=clamp(f.literacy*.65+(n.content?.education??40)*.35+(l.policy==='training'?15:0)+educationSkillBonus(n),0,100);l.skill=round(clamp(l.skill+(targetSkill-l.skill)*.008,0,100));
 const unionTarget=({limited:8,standard:25,collective:55})[l.unionPolicy];l.unionDensity=round(clamp(l.unionDensity+(unionTarget-l.unionDensity)*.008,0,100));
 const targetWage=clamp(100*output*(1+(12-e.unemployment)*.007)*(1+(l.skill-45)*.003)*(1+l.unionDensity*.002- .04)*Math.pow(e.prices,.65),10,1000);l.wage=round(clamp(l.wage+(targetWage-l.wage)*.025,10,1000));l.realWage=round(l.wage/e.prices);
 const targetParticipation=clamp(70+(e.welfare-50)*.08+(l.policy==='placement'?2:0),55,78);l.participation=round(clamp(l.participation+(targetParticipation-l.participation)*.005,55,78));l.retired=12;

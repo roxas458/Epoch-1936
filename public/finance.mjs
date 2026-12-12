@@ -1,3 +1,4 @@
+import {educationLiteracyBonus} from './education-culture.mjs';
 import {agricultureCost} from './agriculture.mjs';
 import {resourceCost} from './resource-economy.mjs';
 import {migrateLabor,laborAction,laborPopulation} from './labor.mjs';
@@ -37,4 +38,4 @@ case 'creditPolicy':if(![3,5,7].includes(a.rate)||f.lastRate!==null&&s.day-f.las
 case 'publicOwnership':{if(![-5,5].includes(a.delta)||f.publicShare+a.delta<0||f.publicShare+a.delta>100||f.lastOwnership!==null&&s.day-f.lastOwnership<30)throw Error('Изменение доли недоступно');const cost=Math.max(2,round(e.scale*3));if(n.budget<cost)throw Error('Недостаточно бюджета');n.budget=round(n.budget-cost);f.publicShare+=a.delta;f.lastOwnership=s.day;note('перераспределены гражданские производственные мощности');break}
 case 'publicBorrow':{const amount=a.amount;if(!Number.isSafeInteger(amount)||amount<1||amount>creditAvailable(n)||f.lastBorrow!==null&&s.day-f.lastBorrow<30)throw Error('Заём недоступен или превышает кредитный лимит');n.budget=round(n.budget+amount);e.debt=round(e.debt+amount);f.lastBorrow=s.day;note('привлечён условный государственный заём');break}
 default:throw Error('Неизвестное финансовое действие')}return s}
-export function updateFinanceDay(n,day){const f=n.finance,e=n.economy;if(day%30!==0)return;f.monthlyInflation=round((e.prices/f.lastPrice-1)*100);f.lastPrice=e.prices;f.literacy=round(clamp(f.literacy+(n.content?.education??40)*.003,0,100));f.history.push({day,revenue:e.revenue,expenses:e.expenses,net:e.net,debt:e.debt,inflation:f.monthlyInflation,literacy:f.literacy});f.history=f.history.slice(-36)}
+export function updateFinanceDay(n,day){const f=n.finance,e=n.economy;if(day%30!==0)return;f.monthlyInflation=round((e.prices/f.lastPrice-1)*100);f.lastPrice=e.prices;f.literacy=round(clamp(f.literacy+(n.content?.education??40)*.003+educationLiteracyBonus(n),0,100));f.history.push({day,revenue:e.revenue,expenses:e.expenses,net:e.net,debt:e.debt,inflation:f.monthlyInflation,literacy:f.literacy});f.history=f.history.slice(-36)}

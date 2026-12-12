@@ -1,3 +1,4 @@
+import {civilianResearchDays} from './education-culture.mjs';
 import {migrateAgriculture,agricultureAction} from './agriculture.mjs';
 import {migrateLogistics,logisticsAction} from './logistics.mjs';
 import {migrateResources,resourceAction} from './resource-economy.mjs';
@@ -41,7 +42,7 @@ case 'factoryBuild':{if(!Object.hasOwn(factories,a.key)||x.construction||x.plant
 case 'infrastructureBuild':{if(!infrastructureAllowed(id,a.key)||x.construction||x.infrastructure[a.key]>=5)throw Error('Инфраструктурный проект недоступен');const p=infrastructure[a.key];charge(n,industryCost(n,p));x.construction={type:'infrastructure',key:a.key,start:s.day,end:s.day+p.days};record(s,n,'Инфраструктура: '+p.name);break}
 case 'factoryUpgrade':{const p=x.plants.find(v=>v.id===a.id);if(!p||p.level>=3||x.construction)throw Error('Модернизация недоступна');charge(n,industryCost(n,{cost:6*p.level}));x.construction={type:'upgrade',id:p.id,start:s.day,end:s.day+45};record(s,n,'Модернизация: '+factories[p.kind].name+' №'+p.id);break}
 case 'factoryToggle':{const p=x.plants.find(v=>v.id===a.id);if(!p||typeof a.enabled!=='boolean'||p.enabled===a.enabled)throw Error('Предприятие недоступно');p.enabled=a.enabled;record(s,n,(p.enabled?'Возобновлено: ':'Приостановлено: ')+factories[p.kind].name+' №'+p.id);break}
-case 'technologyStart':{if(!canResearch(n,a.key))throw Error('Технология недоступна');const p=technologies[a.key];charge(n,industryCost(n,p));x.research={key:a.key,start:s.day,end:s.day+p.days};record(s,n,'Исследование: '+p.name);break}
+case 'technologyStart':{if(!canResearch(n,a.key))throw Error('Технология недоступна');const p=technologies[a.key];charge(n,industryCost(n,p));x.research={key:a.key,start:s.day,end:s.day+civilianResearchDays(n,p.days)};record(s,n,'Исследование: '+p.name);break}
 default:throw Error('Неизвестное промышленное действие')}return s}
 // Intermediate stocks are consumed once; final goods enter the existing macro supply once.
 const factoryOrder=Object.keys(factories);

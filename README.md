@@ -241,3 +241,10 @@ Historical archive separate from gameplay politics, new referenced records for U
 - Monthly accounting snapshots finalized after bilateral trade, bounded by existing 36-report history; legacy records without accounts remain valid. Charts and current/constant model-price selector.
 - Historical archive: 1936 BEA/FRED US nominal and real GDP and 19 rounded Maddison Project 2023 per-capita PPP observations (2011 international dollars; territorial definitions may differ). Source: https://research.rug.nl/en/datasets/maddison-project-database-2023/ ; rounded values as reproduced by https://nationsinquiry.com/datasets/historical-gdp-per-capita/1936 . Full-year retrospective figures are not scenario start balances. Maddison Project attribution: Bolt and van Zanden, 2023 release.
 - Fixed multiplayer workspace removing its own heading and ambiguous browser test file-menu selector from earlier interface versions.
+
+### 1.0.0 RC5.2 — Advanced Currency & Monetary Simulation
+
+- Separate monetary state with floating, managed and simplified gold-parity regimes, model reserves, notes, monetary base and money supply, daily exchange-rate evolution and monthly history.
+- Validated 30-day policy actions, inflation feedback, AI reserve stress response, external reserve flows for global and bilateral settlements, and currency conversion display. The USD is the reference currency; fiscal and trade cash remain in the common model unit. Reserves are bounded model indicators, not an independently conserved world ledger or a hard import restriction.
+- January 1936 monthly USD quotations for 15 currencies, sourced from [Survey of Current Business, March 1936, p. 33](https://apps.bea.gov/scb/issues/1936/scb-1936-march.pdf#page=35). Unknown quotes remain unavailable; initial regimes and reserve quantities are simplified scenario assumptions, not archival reconstructions. Belgium quotation is per belga (five francs).
+- Legacy saves initialize monetary data without rewriting their existing fiscal balances or inventing history.

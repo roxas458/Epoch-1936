@@ -160,3 +160,10 @@ Historical archive separate from gameplay politics, new referenced records for U
 - Seven sourced constitutional institution profiles, with distinct US veto and French reconsideration procedures. US override requires two-thirds of modeled full membership in both chambers; no presidential signature after override; implementation spends game budget once.
 - US amendment ratification uses an explicitly modeled aggregate proxy (36 of 48 states required), not individual state legislatures; France uses separate majority votes and a modeled joint assembly. Other systems retain their existing abstractions.
 - UI, action routing, AI continuation and regression coverage. No new historical power or regime-change simulation beyond the listed civilian procedures.
+
+
+### 1.0.0 RC4.7 — Historical Federalism & Regional Governance
+
+- 25 Swiss administrative records (19 full cantons and 6 half-cantons, no Jura), with seat coordinates and unknown census values. Six constitutional regional profiles and a separate Soviet autonomy reference.
+- Optional regional budget decisions in US states, Canadian provinces, Australian states and Swiss cantons, with a 30-day review interval and no extra revenue pool. Historical officials and legislative seat counts are not invented.
+- Existing municipal and regional budgets remain intact when restoring saves. New Swiss units use the existing regional model.

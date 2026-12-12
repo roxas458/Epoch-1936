@@ -182,3 +182,10 @@ Historical archive separate from gameplay politics, new referenced records for U
 - 32 additional government profiles and 10 colonial administration references; 23 currency labels based on the January 1, 1936 US Treasury table. 11 named historical legislative institutions without invented seats.
 - Per-country archival coverage report for every selectable country: government, cabinet, institution, seats, flag, portrait, currency, economy and regional catalogue. Reference status is not a guarantee of verified external assets.
 - Existing simulation balance and regional geometry retained. Missing individual biographies, full cabinet rosters and source-by-source image audits remain open.
+
+
+### 1.0.0 RC4.10 — Map-first Strategic Interface
+
+- Original compact metal-style HUD, player flag, live economic metrics, icon-based command bar and map-first campaign start.
+- Left management overlay, right country list, bottom-right interactive minimap using the existing historical geometry, viewport indicator and map controls. No extra map rendering engine or copied commercial assets.
+- Restyled borders, labels, ocean, country colors and responsive layout; retains all game commands and tabs. True elevation terrain and sea-zone polygons are not part of this update.

@@ -1,5 +1,6 @@
 // RC5.1 reconciled national-account estimates in model units; not independently measured national accounts.
-const round=x=>Math.round(x*10000)/10000;
+// JSON does not preserve signed zero; canonicalize rounded account values.
+const round=x=>Math.round(x*10000)/10000+0;
 const positive=x=>Number.isFinite(x)?Math.max(0,x):0;
 export const accountSectors=Object.freeze({agriculture:'Сельское хозяйство',industry:'Гражданская промышленность',services:'Услуги'});
 export function nationalAccounts(n){

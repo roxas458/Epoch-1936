@@ -1,3 +1,4 @@
+import {migrateTrade,beginTrade,importLimit,exportLimit,recordTrade,tradePolicy,tariff} from './global-trade.mjs';
 import {settlement,monetaryDay,monetaryPressure} from './monetary.mjs';
 import {creditFactor,priceChange,macroDay,migrateMacro} from './macro-economy.mjs';
 import {initialPopulationReference} from './historical-economy.mjs';
@@ -17,7 +18,7 @@ export function newEconomy(id){const p=profile(id);return {population:p.populati
 export function economyOf(n,id){return n.economy||newEconomy(id)}
 export function initMarket(){return Object.fromEntries(Object.entries(goods).map(([k,v])=>[k,v.base]))}
 export function initialBudget(id){return Math.max(30,Math.round(100*profile(id).scale))}
-export function migrateEconomy(state){state.market??=initMarket();state.economyVersion=1;for(const [id,n] of Object.entries(state.nations))n.economy??=newEconomy(id);return state}
+export function migrateEconomy(state){state.market??=initMarket();state.economyVersion=1;for(const [id,n] of Object.entries(state.nations))n.economy??=newEconomy(id);migrateTrade(state);return state}
 const goodKeys=Object.keys(goods),goodEntries=Object.entries(goods);
 export function dailyProduction(e){const a=e.capacity;return {food:a.agriculture*.12,consumer:a.industry*.09+a.services*.025,materials:a.industry*.07}}
 export function dailyNeeds(e){return {food:e.scale*3.5,consumer:e.scale*2.5,materials:e.scale*1.6}}
@@ -28,8 +29,8 @@ export function advanceEconomy(state,days,prepared=false){if(!prepared){migrateE
  for(let d=0;d<days;d++){
  const pressure={food:0,consumer:0,materials:0},volume={food:0,consumer:0,materials:0},unmet={food:0,consumer:0,materials:0},needs={food:0,consumer:0,materials:0};const anchor=state.nations.USA?.economy.prices||1;
  for(const [id,n] of Object.entries(state.nations)){
- const e=n.economy,prod=dailyProduction(e),need=dailyNeeds(e),extra=industryProduction(n);for(const k of goodKeys)prod[k]+=extra[k];let shortage=0,tradeBalance=0;const m=n.macro;m.imports=m.exports=m.bilateralImports=m.bilateralExports=0;
- for(const k of goodKeys){const price=state.market[k],desired=e.trade[k];let supply=e.stock[k]+prod[k];const sold=desired<0?Math.min(-desired,Math.max(0,supply-need[k])):0;const bought=desired>0?Math.min(desired,Math.max(0,n.budget+tradeBalance)/price):0;tradeBalance+=(sold-bought)*price;supply+=bought-sold;pressure[k]+=bought-sold;volume[k]+=bought+sold;m.imports+=bought*price;m.exports+=sold*price;unmet[k]+=Math.max(0,need[k]-supply);needs[k]+=need[k];shortage+=Math.max(0,need[k]-supply)/Math.max(need[k],.01);e.stock[k]=round(clamp(supply-need[k],0,1000*e.scale))}
+ const e=n.economy,prod=dailyProduction(e),need=dailyNeeds(e),extra=industryProduction(n);for(const k of goodKeys)prod[k]+=extra[k];let shortage=0,tradeBalance=0;const m=n.macro;beginTrade(n);m.imports=m.exports=m.bilateralImports=m.bilateralExports=0;
+ for(const k of goodKeys){const price=state.market[k],desired=e.trade[k];let supply=e.stock[k]+prod[k];const sold=desired<0?exportLimit(n,k,Math.min(-desired,Math.max(0,supply-need[k]))):0;const bought=desired>0?importLimit(n,k,desired,n.budget+tradeBalance,price):0;recordTrade(n,k,'export',sold,sold*price);recordTrade(n,k,'import',bought,bought*price);tradeBalance+=(sold-bought)*price;supply+=bought-sold;pressure[k]+=bought-sold;volume[k]+=bought+sold;m.imports+=bought*price;m.exports+=sold*price;unmet[k]+=Math.max(0,need[k]-supply);needs[k]+=need[k];shortage+=Math.max(0,need[k]-supply)/Math.max(need[k],.01);e.stock[k]=round(clamp(supply-need[k],0,1000*e.scale))}
  const a=e.allocations,capacity=Object.values(e.capacity).reduce((x,y)=>x+y,0);
  e.output=round(capacity*(1-e.unemployment/100)*(1-.12*shortage)*creditFactor(n));m.imports=round(m.imports);m.exports=round(m.exports);
  const fiscal=fiscalBreakdown(n);n.finance.revenues=fiscal.revenues;n.finance.expenses=fiscal.expenses;e.revenue=fiscal.revenue;e.expenses=fiscal.expense;
@@ -45,6 +46,7 @@ export function advanceEconomy(state,days,prepared=false){if(!prepared){migrateE
 }
 export function economicAction(state,id,a,note){const n=state.nations[id],e=economyOf(n,id);
  switch(a.type){
+ case 'tradePolicy':return tradePolicy(state,id,a,note);
  case 'spending':{const v=a.allocations;if(!v||typeof v!=='object'||Object.keys(v).length!==4||Object.keys(spending).some(k=>!Object.hasOwn(v,k)||!Number.isInteger(v[k])||v[k]<0||v[k]>100)||Object.keys(spending).reduce((s,k)=>s+v[k],0)!==100)throw Error('Распределение расходов должно составлять 100%');e.allocations=Object.fromEntries(Object.keys(spending).map(k=>[k,v[k]]));note('изменено распределение расходов');break}
  case 'developSector':{if(!Object.hasOwn(sectors,a.sector))throw Error('Неизвестная отрасль');const cost=Math.max(5,Math.round(e.scale*12));if(n.budget<cost||e.capacity[a.sector]>=1000*e.scale)throw Error('Недостаточно средств или достигнут предел');n.budget-=cost;e.capacity[a.sector]=round(Math.min(1000*e.scale,e.capacity[a.sector]+Math.max(.5,e.scale*2)));note('гражданские инвестиции: '+sectors[a.sector]);break}
  case 'tradeOrder':{if(!Object.hasOwn(goods,a.good)||!Number.isFinite(a.quantity)||Math.abs(a.quantity)>Math.max(1,e.scale*5)||Math.abs(Math.round(a.quantity*10)-a.quantity*10)>1e-8)throw Error('Недопустимый торговый заказ');e.trade[a.good]=a.quantity;note('торговый заказ: '+goods[a.good].name);break}

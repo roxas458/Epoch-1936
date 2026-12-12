@@ -226,3 +226,10 @@ Historical archive separate from gameplay politics, new referenced records for U
 - Eight current model resource indicators in a compact report, with descriptions and differences from the latest earlier monthly report where data exists. No fabricated trend or historic GDP claims.
 - Persistent automatic/compact/wide management window presets, readable typography, diplomatic partner flag and identity, responsive HUD and accessible physical-key shortcuts (disabled in editable controls and dialogs).
 - Corrected RC4.14 legacy settings expectation, kept hidden-workspace refresh deferred until reopening, retained game state and action permissions. New tests cover metrics and shortcut guards.
+
+
+### 1.0.0 RC5 — Advanced Economic Simulation Overhaul
+
+- Aggregate model real/nominal annualized output (GDP proxy), 30-day growth and inflation, relative purchasing-power currency index, real welfare, bounded banking deposits/loans/reserves, adjustable reserve ratio and rate-sensitive output. Values are not historical national accounts, actual FX quotes or individual bank balance sheets.
+- World market price pressure includes unmet demand; actual daily import/export values and bilateral deliveries tracked separately without duplicate cash settlement. Existing external market clearing and shared settlement unit remain in place.
+- Monthly economic stress/crisis tracking and rate review for AI-controlled countries. Compatible save migration; 36 monthly reports retained; new validation and regression tests. Fixes RC4.15 resource report browser timing.

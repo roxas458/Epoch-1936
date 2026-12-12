@@ -1,3 +1,4 @@
+import {migrateMacro,reserveAction} from './macro-economy.mjs';
 import {additionalCurrencies,historicalCurrencySource} from './historical-economy.mjs';
 // Fictional macroeconomic model. Currency labels are historical reference only.
 export const taxTypes=Object.freeze({income:'Подоходный налог',business:'Налог на предприятия',consumption:'Налог на потребление'});
@@ -11,7 +12,7 @@ const round=x=>Math.round(x*10000)/10000;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 export const effectiveTax=t=>Math.round(t.income*.5+t.business*.3+t.consumption*.2);
 export function createFinance(n){return {taxes:{income:n.tax,business:n.tax,consumption:n.tax},publicShare:20,pension:0,creditRate:5,literacy:45,monthlyInflation:0,lastPrice:n.economy.prices,revenues:{income:0,business:0,consumption:0},expenses:{administration:0,education:0,health:0,infrastructure:0,operations:0,interest:0,pensions:0},history:[],lastOwnership:null,lastBorrow:null,lastRate:null}}
-export function migrateFinance(s){for(const n of Object.values(s.nations))n.finance??=createFinance(n);return s}
+export function migrateFinance(s){for(const n of Object.values(s.nations))n.finance??=createFinance(n);migrateMacro(s);return s}
 export function legacyTax(n,value){n.tax=value;if(n.finance)n.finance.taxes={income:value,business:value,consumption:value}}
 export function fiscalBreakdown(n){const e=n.economy,f=n.finance,a=e.allocations,t=f.taxes;const base=e.output*.001;const revenues={income:round(base*.5*t.income),business:round(base*.3*t.business),consumption:round(base*.2*t.consumption)};const expenses={administration:round(e.scale*(.2+a.administration*.006)),education:round(a.education*e.scale*.006),health:round(a.health*e.scale*.006),infrastructure:round(a.infrastructure*e.scale*.006),operations:round(e.output*.006+(n.industry?.dailyCost||0)),interest:round(e.debt*.0001*f.creditRate/5),pensions:round(f.pension*e.scale*.12)};return {revenues,expenses,revenue:round(Object.values(revenues).reduce((a,b)=>a+b,0)),expense:round(Object.values(expenses).reduce((a,b)=>a+b,0))}}
 export function creditAvailable(n){return round(Math.max(0,Math.min(999999-n.budget,n.economy.scale*100-n.economy.debt)))}
@@ -19,6 +20,7 @@ export function outputSplit(n){const publicOutput=round(n.economy.output*n.finan
 export function societyStats(n){const e=n.economy,f=n.finance;const retired=12,students=18,workers=70,employed=round(workers*(1-e.unemployment/100)),jobseekers=round(workers-employed);return {retired,students,employed,jobseekers,literacy:f.literacy,participation:workers,monthlyInflation:f.monthlyInflation}}
 export function economicRanking(s){return Object.entries(s.nations).map(([id,n])=>({id,output:n.economy.output})).sort((a,b)=>b.output-a.output||a.id.localeCompare(b.id))}
 export function financeAction(s,id,a,note=()=>{}){const n=s.nations[id],e=n.economy,f=n.finance;switch(a.type){
+case 'reservePolicy':return reserveAction(s,id,a,note);
 case 'taxPolicy':{const t=a.taxes;if(!t||typeof t!=='object'||Array.isArray(t)||Object.keys(t).length!==3||Object.keys(taxTypes).some(k=>!Object.hasOwn(t,k)||!Number.isInteger(t[k])||t[k]<10||t[k]>40))throw Error('Каждая ставка — целое число от 10 до 40');f.taxes=Object.fromEntries(Object.keys(taxTypes).map(k=>[k,t[k]]));n.tax=effectiveTax(f.taxes);note('изменена структура налогов');break}
 case 'pensionPolicy':if(!Number.isInteger(a.level)||a.level<0||a.level>3)throw Error('Неизвестный уровень пенсий');f.pension=a.level;note('изменена гражданская пенсионная программа');break;
 case 'creditPolicy':if(![3,5,7].includes(a.rate)||f.lastRate!==null&&s.day-f.lastRate<30)throw Error('Ставка недоступна; пересмотр через 30 дней');f.creditRate=a.rate;f.lastRate=s.day;note('изменена условная ставка обслуживания долга');break;

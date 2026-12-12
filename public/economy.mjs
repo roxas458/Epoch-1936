@@ -1,3 +1,4 @@
+import {resourceDay,resourceCost} from './resource-economy.mjs';
 import {laborDay,laborDemand,laborJobEffect} from './labor.mjs';
 import {corporationsDay,corporateOutputFactor} from './corporations.mjs';
 import {bankingDay,repayPublicDebt} from './banking.mjs';
@@ -32,7 +33,7 @@ export function advanceEconomy(state,days,prepared=false){if(!prepared){migrateE
  for(let d=0;d<days;d++){
  const pressure={food:0,consumer:0,materials:0},volume={food:0,consumer:0,materials:0},unmet={food:0,consumer:0,materials:0},needs={food:0,consumer:0,materials:0};const anchor=state.nations.USA?.economy.prices||1;
  for(const [id,n] of Object.entries(state.nations)){
- const e=n.economy,prod=dailyProduction(e),need=dailyNeeds(e,n),extra=industryProduction(n);for(const k of goodKeys)prod[k]+=extra[k];let shortage=0,tradeBalance=0;const m=n.macro;beginTrade(n);m.imports=m.exports=m.bilateralImports=m.bilateralExports=0;
+ const e=n.economy,prod=dailyProduction(e),need=dailyNeeds(e,n),rawExtra=resourceDay(n,state.day+d+1),extra=industryProduction(n,Math.max(0,n.budget-resourceCost(n)));for(const k of goodKeys)prod[k]+=extra[k]+rawExtra[k];let shortage=0,tradeBalance=0;const m=n.macro;beginTrade(n);m.imports=m.exports=m.bilateralImports=m.bilateralExports=0;
  for(const k of goodKeys){const price=state.market[k],desired=e.trade[k];let supply=e.stock[k]+prod[k];const sold=desired<0?exportLimit(n,k,Math.min(-desired,Math.max(0,supply-need[k]))):0;const bought=desired>0?importLimit(n,k,desired,n.budget+tradeBalance,price):0;recordTrade(n,k,'export',sold,sold*price);recordTrade(n,k,'import',bought,bought*price);tradeBalance+=(sold-bought)*price;supply+=bought-sold;pressure[k]+=bought-sold;volume[k]+=bought+sold;m.imports+=bought*price;m.exports+=sold*price;unmet[k]+=Math.max(0,need[k]-supply);needs[k]+=need[k];shortage+=Math.max(0,need[k]-supply)/Math.max(need[k],.01);e.stock[k]=round(clamp(supply-need[k],0,1000*e.scale))}
  const a=e.allocations,capacity=Object.values(e.capacity).reduce((x,y)=>x+y,0);
  e.output=round(capacity*(1-e.unemployment/100)*(1-.12*shortage)*creditFactor(n)*corporateOutputFactor(n));m.imports=round(m.imports);m.exports=round(m.exports);

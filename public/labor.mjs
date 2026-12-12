@@ -1,3 +1,4 @@
+import {socialIncomeBonus} from './healthcare.mjs';
 import {educationSkillBonus} from './education-culture.mjs';
 // RC5.6: representative civilian labor and household indicators, not historical wage surveys.
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),round=v=>Math.round(v*10000)/10000||0;
@@ -20,7 +21,7 @@ const targetSkill=clamp(f.literacy*.65+(n.content?.education??40)*.35+(l.policy=
 const unionTarget=({limited:8,standard:25,collective:55})[l.unionPolicy];l.unionDensity=round(clamp(l.unionDensity+(unionTarget-l.unionDensity)*.008,0,100));
 const targetWage=clamp(100*output*(1+(12-e.unemployment)*.007)*(1+(l.skill-45)*.003)*(1+l.unionDensity*.002- .04)*Math.pow(e.prices,.65),10,1000);l.wage=round(clamp(l.wage+(targetWage-l.wage)*.025,10,1000));l.realWage=round(l.wage/e.prices);
 const targetParticipation=clamp(70+(e.welfare-50)*.08+(l.policy==='placement'?2:0),55,78);l.participation=round(clamp(l.participation+(targetParticipation-l.participation)*.005,55,78));l.retired=12;
-const p=laborPopulation(n);l.pensionIncome=round(f.pension*8);l.householdIncome=round((l.wage*p.employed+20*p.jobseekers+(15+l.pensionIncome)*p.retired+25*p.students)/100);l.realIncome=round(l.householdIncome/e.prices);
+const p=laborPopulation(n),benefits=socialIncomeBonus(n);l.pensionIncome=round(f.pension*8);l.householdIncome=round((l.wage*p.employed+(20+benefits.jobseekers)*p.jobseekers+(15+l.pensionIncome)*p.retired+25*p.students)/100+benefits.families);l.realIncome=round(l.householdIncome/e.prices);
 const classes=householdClasses(n);let difference=0;for(const a of classes)for(const b of classes)difference+=a.population*b.population/10000*Math.abs(a.income-b.income);l.inequality=round(clamp(difference/(2*Math.max(.01,l.realIncome))*100,0,100));l.poverty=round(classes.reduce((a,x)=>a+x.population*clamp((65-x.income)/40,0,1),0));
 l.demand=round(clamp(.75+l.realIncome/400,.75,1.25));const target=sectorTargets(n);l.shares=distribution(keys.map(k=>l.shares[k]+(target[k]-l.shares[k])*.02));l.lastDay=day;
 if(day%30===0){l.history.push({day,wage:l.wage,realWage:l.realWage,realIncome:l.realIncome,poverty:l.poverty,inequality:l.inequality,unemployment:e.unemployment,skill:l.skill,unionDensity:l.unionDensity,demand:l.demand,migration:null});l.history=l.history.slice(-36)}}

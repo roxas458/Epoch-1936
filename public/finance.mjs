@@ -1,3 +1,4 @@
+import {migrateHealthcare,healthcareAction,healthcareCosts} from './healthcare.mjs';
 import {educationLiteracyBonus} from './education-culture.mjs';
 import {agricultureCost} from './agriculture.mjs';
 import {resourceCost} from './resource-economy.mjs';
@@ -19,14 +20,15 @@ const round=x=>Math.round(x*10000)/10000;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 export const effectiveTax=t=>Math.round(t.income*.5+t.business*.3+t.consumption*.2);
 export function createFinance(n){return {taxes:{income:n.tax,business:n.tax,consumption:n.tax},publicShare:20,pension:0,creditRate:5,literacy:45,monthlyInflation:0,lastPrice:n.economy.prices,revenues:{income:0,business:0,consumption:0},expenses:{administration:0,education:0,health:0,infrastructure:0,operations:0,interest:0,pensions:0},history:[],lastOwnership:null,lastBorrow:null,lastRate:null}}
-export function migrateFinance(s){for(const n of Object.values(s.nations))n.finance??=createFinance(n);migrateMacro(s);migrateMonetary(s);migrateBanking(s);migrateCorporations(s);migrateLabor(s);return s}
+export function migrateFinance(s){for(const n of Object.values(s.nations))n.finance??=createFinance(n);migrateMacro(s);migrateMonetary(s);migrateBanking(s);migrateCorporations(s);migrateLabor(s);migrateHealthcare(s);return s}
 export function legacyTax(n,value){n.tax=value;if(n.finance)n.finance.taxes={income:value,business:value,consumption:value}}
-export function fiscalBreakdown(n){const e=n.economy,f=n.finance,a=e.allocations,t=f.taxes;const base=e.output*.001;const revenues={income:round(base*.5*t.income),business:round(corporateTax(n)===null?base*.3*t.business:base*.3*t.business*.75+corporateTax(n)),consumption:round(base*.2*t.consumption)};const expenses={administration:round(e.scale*(.2+a.administration*.006)),education:round(a.education*e.scale*.006),health:round(a.health*e.scale*.006),infrastructure:round(a.infrastructure*e.scale*.006),operations:round(e.output*.006+(n.industry?.dailyCost||0)+resourceCost(n)+(n.logistics?.marketCost??0)+agricultureCost(n)),interest:round(Math.max(0,e.debt-bondPrincipal(n))*.0001*f.creditRate/5+round(bondCoupon(n))),pensions:round(f.pension*e.scale*.12)};return {revenues,expenses,revenue:round(Object.values(revenues).reduce((a,b)=>a+b,0)),expense:round(Object.values(expenses).reduce((a,b)=>a+b,0))}}
+export function fiscalBreakdown(n){const e=n.economy,f=n.finance,a=e.allocations,t=f.taxes;const base=e.output*.001,h=healthcareCosts(n);const revenues={income:round(base*.5*t.income),business:round(corporateTax(n)===null?base*.3*t.business:base*.3*t.business*.75+corporateTax(n)),consumption:round(base*.2*t.consumption)};const expenses={administration:round(e.scale*(.2+a.administration*.006)),education:round(a.education*e.scale*.006),health:round(a.health*e.scale*.006+h.insurance),infrastructure:round(a.infrastructure*e.scale*.006),operations:round(e.output*.006+(n.industry?.dailyCost||0)+resourceCost(n)+(n.logistics?.marketCost??0)+agricultureCost(n)),interest:round(Math.max(0,e.debt-bondPrincipal(n))*.0001*f.creditRate/5+round(bondCoupon(n))),pensions:round(h.pension+h.unemployment+h.family)};return {revenues,expenses,revenue:round(Object.values(revenues).reduce((a,b)=>a+b,0)),expense:round(Object.values(expenses).reduce((a,b)=>a+b,0))}}
 export function creditAvailable(n){return round(Math.max(0,Math.min(999999-n.budget,n.economy.scale*100-n.economy.debt)))}
 export function outputSplit(n){const publicOutput=round(n.economy.output*n.finance.publicShare/100);return {publicOutput,privateOutput:round(n.economy.output-publicOutput)}}
 export function societyStats(n){const e=n.economy,f=n.finance;return {...laborPopulation(n),literacy:f.literacy,monthlyInflation:f.monthlyInflation}}
 export function economicRanking(s){return Object.entries(s.nations).map(([id,n])=>({id,output:n.economy.output})).sort((a,b)=>b.output-a.output||a.id.localeCompare(b.id))}
 export function financeAction(s,id,a,note=()=>{}){const n=s.nations[id],e=n.economy,f=n.finance;switch(a.type){
+case 'healthFacility':case 'healthProgram':case 'socialPolicy':return healthcareAction(s,id,a,note);
 case 'laborPolicy':case 'unionPolicy':return laborAction(s,id,a,note);
 case 'corporationPolicy':case 'corporationTransfer':return corporationAction(s,id,a,note);
 case 'bankRegulation':case 'bankRefinance':case 'bondIssue':return bankingAction(s,id,a,note);

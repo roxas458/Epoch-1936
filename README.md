@@ -196,3 +196,10 @@ Historical archive separate from gameplay politics, new referenced records for U
 - Optional GPU hillshade using Mapzen / Tilezen Terrarium elevation tiles (AWS Open Data), with mode-specific strength and source attribution. Real modern elevation reference; not historical terrain reconstruction, 3D meshes, forests or sea provinces. Remote tiles may be blocked or unavailable; flat political geometry is retained. Toggle off to reduce network and GPU work.
 - Original map styling, shadowed borders, selected-country glow, country name size tiers, approximate label anchors for major countries and throttled hover descriptions. CShapes 1936 geometry and all gameplay systems unchanged.
 - Terrain data: https://registry.opendata.aws/terrain-tiles/ ; provider credits: https://github.com/tilezen/joerd/blob/master/docs/attribution.md .
+
+
+### 1.0.0 RC4.12 — Advanced Map Textures & Geographic Detail
+
+- Five original deterministic 64x64 RGBA pattern images generated once in the browser, with independent texture and elevation toggles and reduced opacity for data-driven map modes. No external texture art downloads.
+- Natural Earth 1:50m rivers, lakes and modern coastline with 1:110m fallback; named desert/plain/forest polygons when explicitly classified in the geographic-region source (50m, then 10m fallback). Approximate named geographic regions, not complete land-cover mapping or a 1936 reconstruction. Modern coastline is shown only in physical mode. Historical political geometry unchanged.
+- River shadows, lake shorelines, restrained atmosphere, map UI and automated regression tests. Missing geographic source files explicitly degrade to existing flat geometry.

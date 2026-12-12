@@ -14,7 +14,7 @@ const round=x=>Math.round(x*10000)/10000;
 const cap=(x,a,b)=>Math.min(b,Math.max(a,x));
 const plans=()=>({active:null,completed:[],decisions:{},history:[]});
 export function migrateScenario(s){s.scenario??={id:'classic',revision:0};for(const n of Object.values(s.nations))n.scenario??=plans();return s}
-export function configureScenario(s,id){if(!Object.hasOwn(scenarios,id))throw Error('Неизвестный сценарий');migrateScenario(s);if(s.day!==0||s.scenario.configured)throw Error('Сценарий выбирается только при создании партии');const p=scenarios[id];s.scenario.id=id;s.scenario.configured=true;for(const n of Object.values(s.nations)){n.budget=round(n.budget*p.factor);n.economy.welfare=p.welfare;n.economy.debt=round(p.debt*n.economy.scale)}return s}
+export function configureScenario(s,id){if(!Object.hasOwn(scenarios,id))throw Error('Неизвестный сценарий');migrateScenario(s);if(s.day!==0||s.scenario.configured)throw Error('Сценарий выбирается только при создании партии');const p=scenarios[id];s.scenario.id=id;s.scenario.configured=true;for(const n of Object.values(s.nations)){n.budget=round(n.budget*p.factor);n.economy.welfare=p.welfare;n.economy.debt=round(p.debt*n.economy.scale);if(n.macro)n.macro.realIncome=round(n.economy.welfare/n.economy.prices)}return s}
 const hash=id=>[...id].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,0);
 function note(s,id,c,text){const n=s.nations[id].scenario;n.history.unshift({day:s.day,text});n.history=n.history.slice(0,24);s.scenario.revision++;s.log.unshift(dayLabel(s.day)+' · '+(c?.name||id)+': '+text);s.log=s.log.slice(0,35)}
 export function programCost(n,key){return Math.max(4,Math.round(programs[key].cost*Math.sqrt(n.economy.scale)))}

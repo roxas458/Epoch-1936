@@ -190,5 +190,10 @@ export const additionalCurrencies=Object.freeze({
   "URY": "Уругвайское песо",
   "COL": "Колумбийское песо"
 });
-export function economicArchive(id){return Object.hasOwn(historicalEconomy,id)?historicalEconomy[id]:[]}
+export function economicArchive(id){return [...(Object.hasOwn(historicalEconomy,id)?historicalEconomy[id]:[]),...gdpArchive(id)]}
 export function initialPopulationReference(id){const r=economicArchive(id).find(x=>x.label==='Население'&&x.period.startsWith('1935'));return r||null}
+
+// Retrospective full-year data, not a January 1 forecast or simulation baseline.
+export const maddison1936=Object.freeze({"USA":10568,"GBR":9620,"NZL":9309,"CHE":9302,"DNK":8886,"AUS":8792,"NLD":8273,"BEL":7831,"SWE":7396,"FRA":6765,"CAN":6574,"NOR":6432,"ARG":6236,"FIN":5227,"IRL":4865,"URY":4790,"CHL":4584,"ITA":4471,"ISL":4313});
+export const gdp1936Source='https://research.rug.nl/en/datasets/maddison-project-database-2023/';
+export function gdpArchive(id){const rows=[];if(Object.hasOwn(maddison1936,id))rows.push({label:'Реальный ВВП на душу населения (ППС)',value:maddison1936[id],unit:'международных долл. 2011 года',period:'1936',kind:'Ретроспективная оценка Maddison Project 2023, округлено',source:"https://nationsinquiry.com/datasets/historical-gdp-per-capita/1936",scope:'Территориальные определения исходного ряда могут отличаться от границ сценария; не стартовые данные.'});if(id==='USA')rows.push({label:'Номинальный ВВП',value:84.830,unit:'млрд долл. США того периода',period:'1936',kind:'BEA / FRED GDPA',source:'https://fred.stlouisfed.org/data/GDPA',scope:'Весь календарный год, ретроспективная статистика.'},{label:'Реальный ВВП',value:1195.251,unit:'млрд цепных долл. 2017 года',period:'1936',kind:'BEA / FRED GDPCA',source:'https://fred.stlouisfed.org/data/GDPCA',scope:'Весь календарный год, другая ценовая база, чем у Maddison.'});return rows}

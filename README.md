@@ -233,3 +233,11 @@ Historical archive separate from gameplay politics, new referenced records for U
 - Aggregate model real/nominal annualized output (GDP proxy), 30-day growth and inflation, relative purchasing-power currency index, real welfare, bounded banking deposits/loans/reserves, adjustable reserve ratio and rate-sensitive output. Values are not historical national accounts, actual FX quotes or individual bank balance sheets.
 - World market price pressure includes unmet demand; actual daily import/export values and bilateral deliveries tracked separately without duplicate cash settlement. Existing external market clearing and shared settlement unit remain in place.
 - Monthly economic stress/crisis tracking and rate review for AI-controlled countries. Compatible save migration; 36 monthly reports retained; new validation and regression tests. Fixes RC4.15 resource report browser timing.
+
+
+### 1.0.0 RC5.1 — Advanced GDP & National Accounts
+
+- Reconciled nominal and deflated GDP expenditure estimates; annualized daily flows, GDP per capita when population exists, private investment proxy, public capital expenditure, government consumption excluding transfers and interest, actual market and bilateral net exports, explicit residual/discrepancy. Capacity-weighted sector value-added estimates. Not independently measured GDP or historical national accounts; no changes to treasury settlement.
+- Monthly accounting snapshots finalized after bilateral trade, bounded by existing 36-report history; legacy records without accounts remain valid. Charts and current/constant model-price selector.
+- Historical archive: 1936 BEA/FRED US nominal and real GDP and 19 rounded Maddison Project 2023 per-capita PPP observations (2011 international dollars; territorial definitions may differ). Source: https://research.rug.nl/en/datasets/maddison-project-database-2023/ ; rounded values as reproduced by https://nationsinquiry.com/datasets/historical-gdp-per-capita/1936 . Full-year retrospective figures are not scenario start balances. Maddison Project attribution: Bolt and van Zanden, 2023 release.
+- Fixed multiplayer workspace removing its own heading and ambiguous browser test file-menu selector from earlier interface versions.

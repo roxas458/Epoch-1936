@@ -167,3 +167,11 @@ Historical archive separate from gameplay politics, new referenced records for U
 - 25 Swiss administrative records (19 full cantons and 6 half-cantons, no Jura), with seat coordinates and unknown census values. Six constitutional regional profiles and a separate Soviet autonomy reference.
 - Optional regional budget decisions in US states, Canadian provinces, Australian states and Swiss cantons, with a 30-day review interval and no extra revenue pool. Historical officials and legislative seat counts are not invented.
 - Existing municipal and regional budgets remain intact when restoring saves. New Swiss units use the existing regional model.
+
+
+### 1.0.0 RC4.8 — Historical Economy & Population Database
+
+- 17 archival statistical observations across ten countries, including 9 population records, US federal budget, manufacturing index, urbanization and US/UK unemployment. Dated and sourced; historical and modeled values separate.
+- Six countries use 1935 population observations as approximate new-game baselines; old saves remain unchanged. Other economic balance parameters remain modeled.
+- 22 additional historical currency labels from December 1935 exchange reporting. No historical conversion engine.
+- Corrected stale regional migration test count from RC4.7.

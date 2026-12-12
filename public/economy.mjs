@@ -1,3 +1,4 @@
+import {initialPopulationReference} from './historical-economy.mjs';
 import {migrateIndustry,industryProduction} from './industry.mjs';
 import {migrateFinance,fiscalBreakdown,updateFinanceDay} from './finance.mjs';
 // Fictional balance parameters, not archival GDP or population statistics.
@@ -9,7 +10,7 @@ const profiles={
 };
 const clamp=(v,lo,hi)=>Math.min(hi,Math.max(lo,v));
 const round=v=>Math.round(v*10000)/10000;
-export function profile(id){const p=Object.hasOwn(profiles,id)?profiles[id]:null;return p?{scale:p[0],population:p[1]*1e6,shares:p.slice(2),estimated:true}:{scale:.18,population:null,shares:[50,25,25],estimated:false}}
+export function profile(id){const p=Object.hasOwn(profiles,id)?profiles[id]:null,ref=initialPopulationReference(id);return p?{scale:p[0],population:ref?.value??p[1]*1e6,shares:p.slice(2),estimated:true}:{scale:.18,population:ref?.value??null,shares:[50,25,25],estimated:!!ref}}
 export function newEconomy(id){const p=profile(id);return {population:p.population,scale:p.scale,capacity:Object.fromEntries(Object.keys(sectors).map((k,i)=>[k,round(p.shares[i]*p.scale)])),allocations:{education:15,health:15,infrastructure:20,administration:50},stock:{food:round(60*p.scale),consumer:round(30*p.scale),materials:round(30*p.scale)},trade:{food:0,consumer:0,materials:0},debt:0,unemployment:12,welfare:50,prices:1,output:100*p.scale,revenue:0,expenses:0,tradeBalance:0,net:0,shortage:0,history:[]}}
 export function economyOf(n,id){return n.economy||newEconomy(id)}
 export function initMarket(){return Object.fromEntries(Object.entries(goods).map(([k,v])=>[k,v.base]))}

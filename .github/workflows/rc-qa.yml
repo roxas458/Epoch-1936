@@ -1,14 +1,21 @@
 name: RC browser QA
 on:
-  workflow_dispatch:
+  push:
+    branches:
+      - 'qa/rc7-524b5a93'
+    paths:
+      - '.github/workflows/rc-qa.yml'
 permissions:
   contents: read
 jobs:
   chromium:
+    if: github.event.before == '524b5a93eae787ac93ff16b812c040b3dada380b'
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: '524b5a93eae787ac93ff16b812c040b3dada380b'
       - uses: actions/setup-node@v4
         with:
           node-version: '22'

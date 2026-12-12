@@ -1,3 +1,4 @@
+import {migrateMedia,archiveMediaEvent,mediaDay} from './media-system.mjs';
 import {legacyTax} from './finance.mjs';
 import {tariff} from './global-trade.mjs';
 import {goods,economicAction,suggestedOrder} from './economy.mjs';
@@ -27,8 +28,8 @@ export const historicalEvents=Object.freeze([
 ]);
 export const newLiving=()=>({revision:0,nextId:1,news:[],seen:{},aiEnabled:true});
 function succession(s,event){const n=s.nations[event.country];if(!n)return;n.living??={};if(event.head)n.living.head=event.head;if(event.premier&&!n.government?.reformed){n.living.premier=event.premier;n.living.premierSince=event.date;}}
-export function migrateLiving(s){s.living??=newLiving();if((s.living.calendarVersion||0)<4){for(const event of [...historicalEvents].sort((a,b)=>a.date.localeCompare(b.date))){if(toDay(event.date)<=s.day&&!s.living.seen[event.id]){s.living.seen[event.id]=true;succession(s,event)}}s.living.calendarVersion=4;}for(const n of Object.values(s.nations)){n.living??={};n.living.crises??={};n.living.aiActions??=0;n.living.lastActions??=[]}return s}
-export function publish(s,{country,title,body,kind='simulation',source=null}){const l=s.living;l.news.unshift({id:l.nextId++,day:s.day,country,title,body,kind,source});l.news=l.news.slice(0,100);l.revision++;s.log.unshift(dayLabel(s.day)+' · '+country+': '+title);s.log=s.log.slice(0,35)}
+export function migrateLiving(s){s.living??=newLiving();if((s.living.calendarVersion||0)<4){for(const event of [...historicalEvents].sort((a,b)=>a.date.localeCompare(b.date))){if(toDay(event.date)<=s.day&&!s.living.seen[event.id]){s.living.seen[event.id]=true;succession(s,event)}}s.living.calendarVersion=4;}for(const n of Object.values(s.nations)){n.living??={};n.living.crises??={};n.living.aiActions??=0;n.living.lastActions??=[]}migrateMedia(s);return s}
+export function publish(s,{country,title,body,kind='simulation',source=null}){const l=s.living;l.news.unshift({id:l.nextId++,day:s.day,country,title,body,kind,source});l.news=l.news.slice(0,100);archiveMediaEvent(s,l.news[0]);l.revision++;s.log.unshift(dayLabel(s.day)+' · '+country+': '+title);s.log=s.log.slice(0,35)}
 const hash=id=>[...id].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,0);
 const money=x=>Math.round(x*100)/100;
 function record(s,id,label){const a=s.nations[id].living;a.aiActions++;a.lastActions.unshift({day:s.day,text:label});a.lastActions=a.lastActions.slice(0,8);s.living.revision++}
@@ -48,4 +49,4 @@ export function advanceLiving(s,countries,controlled=[],prepared=false){if(!prep
 for(const id of ids){const n=s.nations[id],offset=hash(id);if(s.day%15===offset%15)crises(s,id,n);if(!s.living.aiEnabled||humans.has(id))continue;
 if(s.day>=30&&s.day%30===offset%30){economyAI(s,id,n);coalitionAI(s,countries[id],n)}
 if(s.day>=120&&s.day%120===offset%120)diplomacyAI(s,id,ids)}
-return s}
+for(const id of ids)mediaDay(s,id,s.nations[id]);return s}

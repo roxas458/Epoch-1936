@@ -1,4 +1,5 @@
 import {civilSocietyAction} from './civil-society.mjs';
+import {mediaAction} from './media-system.mjs';
 import {civicAction} from './civic-politics.mjs';
 import {migrateEvents,advanceEvents,eventAction} from './event-chains.mjs';
 import {migrateNationalAI,advanceNationalAI,dynamicMilestones} from './national-ai.mjs';import {publish} from './living-world.mjs';
@@ -30,7 +31,7 @@ export function buildEngine(){return createKernel([
 {id:'calendar',version:1,requires:['economy'],phase:1,tick:s=>{s.day++},actions:{tick:(s,a,ctx)=>{if(![1,7,30].includes(a.days))throw Error('Недопустимый период');ctx.advance(s,a.days,ctx.controlled)}}},
 {id:'politics',version:4,requires:['economy'],migrate:(s,ctx)=>migratePolitics(s,ctx.countries),phase:2,tick:(s,ctx)=>advancePolitics(s,ctx.countries,s.day),actions:{...route('election amendmentPropose amendmentVote amendmentRatify cabinetResign earlyElection',(s,a,{c})=>politicalAction(s,c,a)),...route('coalition confidence portfolio billIntroduce billVote billAssent billVeto billReviewVote billImplement',(s,a,{n,c,note})=>govern(n,c,a,note,s.day,effectiveProfile(c,n))),...route('civilHearing civilInitiative civilPublication',(s,a,{c,n,note})=>civilSocietyAction(s,c,a,effectiveProfile(c,n),note)),...route('civicInquiry civicPetition',(s,a,{n,c,note})=>{const p=effectiveProfile(c,n);return civicAction(s,c,a,p,governmentState(n,p),note)}),law:legacyLaw}},
 {id:'diplomacy',version:1,requires:['economy'],migrate:s=>migrateDiplomacy(s),phase:3,tick:(s,ctx)=>advanceDiplomacy(s,ctx.controlled),actions:{...route('diplomaticCounter diplomaticPropose diplomaticRespond diplomaticCancel treatyTerminate leagueWithdraw conferencePropose conferenceVote',direct(diplomacyAction)),relations:legacyRelations}},
-{id:'living',version:1,requires:['politics','diplomacy'],migrate:s=>migrateLiving(s),phase:4,tick:(s,ctx)=>advanceLiving(s,ctx.countries,ctx.controlled,true)},
+{id:'living',version:2,requires:['politics','diplomacy'],migrate:s=>migrateLiving(s),phase:4,tick:(s,ctx)=>advanceLiving(s,ctx.countries,ctx.controlled,true),actions:route('mediaDevelop',noted(mediaAction))},
 {id:'regions',version:1,requires:['economy'],migrate:s=>migrateRegions(s),phase:5,tick:(s,ctx)=>advanceRegions(s,ctx.controlled),actions:{...route('regionGrant regionProject regionPolicy regionBudget',direct(regionalAction)),regionalInvestment:legacyRegion}},
 {id:'municipal',version:1,requires:['regions'],phase:6,tick:(s,ctx)=>advanceMunicipal(s,ctx.controlled),actions:route('regionTax municipalProject',direct(municipalAction))},
 {id:'scenario',version:1,requires:['economy','regions'],migrate:s=>migrateScenario(s),phase:7,tick:(s,ctx)=>advanceScenario(s,ctx.countries,ctx.controlled),actions:route('programStart scenarioDecision',(s,a,{id,c})=>scenarioAction(s,id,c,a))},

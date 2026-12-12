@@ -294,3 +294,8 @@ Historical archive separate from gameplay politics, new referenced records for U
 ### 1.0.0 RC6.1 — Advanced Political Parties & Ideologies
 
 - Parliamentary group organization, fictional faction shares, seven-day congresses and leadership term rotation, 90-day congress cooldown, party-sponsored existing legislative initiatives, optional seven-day committee reviews, and ratified coalition agreement history. No changes to electoral support from these procedures, no named synthetic leaders or fabricated historical factions. Historical archive: five dated references from US, UK and Canadian political history, separate from game programs. No full ideological reconstruction. CI remains manual; tests are provided but not executed automatically.
+
+### 1.0.0 RC6.2 — Advanced Government & Public Administration
+
+- Six model civilian administrative departments, staffing and institution capacity, current ministry expenditure breakdown from the existing fiscal ledger, efficiency and workload, coordination, a paid staffing expansion, 5-point allocation transfers and a seven-day budget reconciliation. No duplicate fiscal spending or historical claims about civil servant numbers.
+- Five paid civilian administrative programs with efficiency-dependent progress, bounded effects and reports; existing national programs and cabinet mandates preserved. AI can initiate audits and selected development programs only for uncontrolled nations. Save migration and validation; 36 monthly snapshots. No individual civil servants, independent ministry treasuries or corruption detection. CI remains manual; tests are provided but not executed automatically.

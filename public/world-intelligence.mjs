@@ -81,7 +81,7 @@ function rankings(s,rows=countryRows(s)){
     welfare:make('welfare'),
     stability:make('stability'),
     employment:make('employment'),
-    trade:make('imports').map((r,i)=>({country:r.country,value:round((rows.find(x=>x.country===r.country)?.imports||0)+(rows.find(x=>x.country===r.country)?.exports||0))})).sort((a,b)=>b.value-a.value||(a.country<b.country?-1:a.country>b.country?1:0))
+    trade:rows.map(r=>({country:r.country,value:round(r.imports+r.exports)})).sort((a,b)=>b.value-a.value||(a.country<b.country?-1:a.country>b.country?1:0))
   };
 }
 function report(s,w){

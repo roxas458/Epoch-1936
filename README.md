@@ -1,6 +1,6 @@
-# Epoch 1936 — 0.1.0 alpha
+# Epoch 1936 — 1.0.0 RC8
 
-Независимый прототип браузерной исторической стратегии. Node.js 18+; зависимости не требуются.
+Браузерная историческая глобальная стратегия с ежедневной симуляцией государств, экономикой, институтами, дипломатией, исторической картой и сетевыми кампаниями. Node.js 18+; зависимости не требуются для базового запуска.
 
 ## Запуск
 1. `npm start`
@@ -349,3 +349,12 @@ Historical archive separate from gameplay politics, new referenced records for U
 ### RC7.1 — Harbor Main Menu
 
 Original 1930s-inspired menu artwork is loaded from `public/menu-harbor.webp` (1672 × 941, WebP). The full illustration is a mock-up: the real HTML controls cover its painted central menu, remain keyboard accessible, and preserve the existing country picker, saved campaigns, multiplayer and settings. The title is rendered as live text when the illustration is unavailable, with the original atlas as fallback. The web Exit screen explains how to save and close a browser tab; it does not erase the campaign. Add the approved artwork binary at that exact path to enable the cinematic background. No external image URL is used. CI stays manual.
+
+
+### 1.0.0 RC8 — Global Economic Intelligence & World Analysis
+
+- A new seventeenth simulation module aggregates the live economic state of every country into a shared world overview: total modeled output, known-population coverage, weighted welfare and unemployment, public debt, trade flows, market prices and a bounded market-pressure index.
+- Five complete country rankings (output, welfare, stability, employment and trade) update daily and are visible in the World workspace. A selectable top-ten view and the selected country's global output position make comparisons immediate.
+- Monthly world reports are retained for up to 120 entries. The campaign output index uses its own starting baseline; legacy saves receive a current baseline and no invented historical reports.
+- The world dashboard clearly labels modeled indicators and partial population coverage. It does not present simulated values as verified 1936 statistics or alter historical events.
+- The new phase runs in the same authoritative daily engine used by single-player and multiplayer. Save migration and strict validation are included. Regression tests cover ranking updates, monthly snapshots, determinism and old-save recovery. CI remains manual; tests are supplied but have not been run automatically.

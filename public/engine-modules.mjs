@@ -47,6 +47,5 @@ export function buildEngine(){return createKernel([
 {id:'industry',version:4,requires:['economy','finance'],migrate:s=>migrateIndustry(s),phase:12,tick:(s,ctx)=>advanceIndustryProjects(s,ctx.controlled),actions:route('factoryBuild factoryUpgrade factoryToggle infrastructureBuild technologyStart resourceDevelop chainDevelop logisticsDevelop farmSubsidy landReform farmTechnology',direct(industryAction))},
 {id:'national-ai',version:1,requires:['national','industry','international','regions','parliament','living'],migrate:s=>migrateNationalAI(s),phase:13,tick:(s,ctx)=>{advanceNationalAI(s,ctx.countries,ctx.controlled);dynamicMilestones(s,publish)}},
 {id:'events',version:1,requires:['scenario','national-ai'],migrate:s=>migrateEvents(s),phase:14,tick:(s,ctx)=>advanceEvents(s,ctx.controlled),actions:route('eventDecision',direct(eventAction))},
-{id:'world-intelligence',version:1,requires:['events'],migrate:s=>migrateWorldIntelligence(s),phase:15,tick:s=>advanceWorldIntelligence(s)},
 {id:'world-intelligence',version:1,requires:['events'],migrate:s=>migrateWorldIntelligence(s),phase:15,tick:s=>advanceWorldIntelligence(s)}
 ])}

@@ -2,6 +2,7 @@ import {civilSocietyAction} from './civil-society.mjs';
 import {mediaAction} from './media-system.mjs';
 import {civicAction} from './civic-politics.mjs';
 import {migrateEvents,advanceEvents,eventAction} from './event-chains.mjs';
+import {migrateWorldIntelligence,advanceWorldIntelligence} from './world-intelligence.mjs';
 import {migrateNationalAI,advanceNationalAI,dynamicMilestones} from './national-ai.mjs';import {publish} from './living-world.mjs';
 import {migrateIndustry,industryAction,advanceIndustryProjects} from './industry.mjs';
 import {municipalAction,advanceMunicipal} from './municipal.mjs';
@@ -44,5 +45,6 @@ export function buildEngine(){return createKernel([
 {id:'international',version:1,requires:['diplomacy','content'],migrate:s=>migrateInternational(s),phase:11,tick:(s,ctx)=>advanceInternational(s,ctx.controlled),actions:route('initiativeCreate initiativeInvite initiativeRespond initiativeStart initiativeLeave mediationOffer mediationRespond',direct(internationalAction))},
 {id:'industry',version:4,requires:['economy','finance'],migrate:s=>migrateIndustry(s),phase:12,tick:(s,ctx)=>advanceIndustryProjects(s,ctx.controlled),actions:route('factoryBuild factoryUpgrade factoryToggle infrastructureBuild technologyStart resourceDevelop chainDevelop logisticsDevelop farmSubsidy landReform farmTechnology',direct(industryAction))},
 {id:'national-ai',version:1,requires:['national','industry','international','regions','parliament','living'],migrate:s=>migrateNationalAI(s),phase:13,tick:(s,ctx)=>{advanceNationalAI(s,ctx.countries,ctx.controlled);dynamicMilestones(s,publish)}},
-{id:'events',version:1,requires:['scenario','national-ai'],migrate:s=>migrateEvents(s),phase:14,tick:(s,ctx)=>advanceEvents(s,ctx.controlled),actions:route('eventDecision',direct(eventAction))}
+{id:'events',version:1,requires:['scenario','national-ai'],migrate:s=>migrateEvents(s),phase:14,tick:(s,ctx)=>advanceEvents(s,ctx.controlled),actions:route('eventDecision',direct(eventAction))},
+{id:'world-intelligence',version:1,requires:['events'],migrate:s=>migrateWorldIntelligence(s),phase:15,tick:s=>advanceWorldIntelligence(s)}
 ])}
